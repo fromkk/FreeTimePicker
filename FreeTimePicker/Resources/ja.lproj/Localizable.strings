@@ -123,3 +123,29 @@
 "Use calendar" = "カレンダーを使う";
 
 "Permission hint" = "次の画面で「フルアクセスを許可」を選びます";
+
+"Select all" = "すべて選択";
+
+"Clear selection" = "選択を解除";
+
+"First day" = "開始日";
+
+"Last day" = "終了日";
+
+"This month tab" = "今月";
+
+"Next month tab" = "来月";
+
+"Calendars" = "カレンダー";
+
+"All calendars" = "すべて";
+
+"%lld excluded" = "%lld件を除外";
+
+"On this device" = "このデバイス内";
+
+"Calendars note" = "オフにしたカレンダーの予定は無視して、その時間も空きとして表示します。";
+
+"Subscribed calendars" = "照会カレンダー";
+
+"Other calendars" = "その他";

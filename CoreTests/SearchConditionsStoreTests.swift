@@ -33,6 +33,7 @@ final class SearchConditionsStoreTests: XCTestCase {
         XCTAssertTrue(conditions.ignoreWeekends)
         XCTAssertTrue(conditions.ignoreNationalHolidays)
         XCTAssertTrue(conditions.ignoreAllDay)
+        XCTAssertEqual(conditions.excludedCalendars, [])
     }
 
     /// The literal keys guard the settings that people saved with earlier versions.
@@ -61,6 +62,11 @@ final class SearchConditionsStoreTests: XCTestCase {
         conditions.minFreeTime = 2 * 60 * 60
         conditions.transitTime = 0
         conditions.ignoreNationalHolidays = false
+        conditions.excludedCalendars = ["family", "birthdays"]
+        store.save(conditions)
+        XCTAssertEqual(store.load(), conditions)
+
+        conditions.excludedCalendars = []
         store.save(conditions)
         XCTAssertEqual(store.load(), conditions)
     }

@@ -123,3 +123,29 @@
 "Use calendar" = "Use calendar";
 
 "Permission hint" = "Choose “Allow Full Access” on the next screen.";
+
+"Select all" = "Select all";
+
+"Clear selection" = "Clear selection";
+
+"First day" = "First day";
+
+"Last day" = "Last day";
+
+"This month tab" = "This mo.";
+
+"Next month tab" = "Next mo.";
+
+"Calendars" = "Calendars";
+
+"All calendars" = "All";
+
+"%lld excluded" = "%lld excluded";
+
+"On this device" = "On this device";
+
+"Calendars note" = "Events in calendars that are turned off are ignored, and their times are shown as free.";
+
+"Subscribed calendars" = "Subscribed Calendars";
+
+"Other calendars" = "Other";

@@ -55,6 +55,46 @@ class TimePickerUITests: XCTestCase {
         XCTAssertTrue(list.message.waitForNonExistence(timeout: 5))
     }
 
+    func testSelectAllAndClear() {
+        XCTAssertTrue(list.conditionsButton.waitForExistence(timeout: 10))
+        list.tapNextWeek()
+        XCTAssertTrue(list.freeTimeRows.firstMatch.waitForExistence(timeout: 5))
+        XCTAssertTrue(list.selectAllButton.isEnabled)
+        XCTAssertFalse(list.clearSelectionButton.exists)
+
+        // Both actions are available while only some times are selected.
+        list.freeTimeRows.firstMatch.tap()
+        XCTAssertTrue(list.clearSelectionButton.waitForExistence(timeout: 5))
+        XCTAssertTrue(list.selectAllButton.isEnabled)
+        takeScreenShot("one selected")
+
+        list.selectAllButton.tap()
+        expectation(for: NSPredicate(format: "isEnabled == NO"), evaluatedWith: list.selectAllButton)
+        waitForExpectations(timeout: 5)
+        XCTAssertTrue(list.freeTimeRows.allElementsBoundByIndex.allSatisfy(\.isSelected))
+        takeScreenShot("all selected")
+
+        list.clearSelectionButton.tap()
+        XCTAssertTrue(list.message.waitForNonExistence(timeout: 5))
+        XCTAssertFalse(list.clearSelectionButton.exists)
+        XCTAssertTrue(list.selectAllButton.isEnabled)
+        XCTAssertFalse(list.freeTimeRows.allElementsBoundByIndex.contains(where: \.isSelected))
+    }
+
+    func testOtherPeriodsCanBeChosen() {
+        XCTAssertTrue(list.conditionsButton.waitForExistence(timeout: 10))
+        XCTAssertEqual(list.periods.count, 5)
+        list.tapNextMonth()
+        XCTAssertTrue(list.freeTimeRows.firstMatch.waitForExistence(timeout: 5))
+        takeScreenShot("next month")
+        XCTAssertEqual(list.datePickers.count, 0)
+
+        list.tapCustom()
+        XCTAssertTrue(list.datePickers.element(boundBy: 1).waitForExistence(timeout: 5))
+        XCTAssertTrue(list.freeTimeRows.firstMatch.waitForExistence(timeout: 5))
+        takeScreenShot("custom")
+    }
+
     /// The bar with the text to send must not cover the end of the list, whatever its height is.
     func testLastRowCanBeTappedAboveTheBar() {
         XCTAssertTrue(list.conditionsButton.waitForExistence(timeout: 10))
@@ -123,6 +163,32 @@ class TimePickerUITests: XCTestCase {
         // The conditions are saved, so put them back for the next test.
         toggleWeekends()
         XCTAssertEqual(firstDay.label, title)
+    }
+
+    func testCalendarCanBeExcluded() {
+        XCTAssertTrue(list.conditionsButton.waitForExistence(timeout: 10))
+        list.conditionsButton.tap()
+        XCTAssertTrue(list.calendarsRow.waitForExistence(timeout: 5))
+        let summary = list.calendarsRow.label
+
+        toggleFirstCalendar(isOn: false)
+        XCTAssertNotEqual(list.calendarsRow.label, summary)
+        takeScreenShot("calendar excluded")
+
+        // The conditions are saved, so put them back for the next test.
+        toggleFirstCalendar(isOn: true)
+        XCTAssertEqual(list.calendarsRow.label, summary)
+    }
+
+    private func toggleFirstCalendar(isOn: Bool) {
+        list.calendarsRow.tap()
+        let calendar = list.calendarSwitches.firstMatch
+        XCTAssertTrue(calendar.waitForExistence(timeout: 5))
+        calendar.switches.firstMatch.tap()
+        XCTAssertEqual(calendar.value as? String, isOn ? "1" : "0")
+        takeScreenShot("calendars")
+        list.backButton.tap()
+        XCTAssertTrue(list.calendarsRow.waitForExistence(timeout: 5))
     }
 
     private func toggleWeekends() {

@@ -14,14 +14,14 @@ import Foundation
     final class EventRepositorySpy: EventRepositoryProtocol {
         var invokedFetch = false
         var invokedFetchCount = 0
-        var invokedFetchParameters: (startDate: Date, endDate: Date, ignoreAllDay: Bool)?
-        var invokedFetchParametersList = [(startDate: Date, endDate: Date, ignoreAllDay: Bool)]()
+        var invokedFetchParameters: (startDate: Date, endDate: Date, ignoreAllDay: Bool, excludedCalendars: Set<String>)?
+        var invokedFetchParametersList = [(startDate: Date, endDate: Date, ignoreAllDay: Bool, excludedCalendars: Set<String>)]()
         var stubbedFetchResult: AnyPublisher<[EventEntity], Never>!
-        func fetch(startDate: Date, endDate: Date, ignoreAllDay: Bool) -> AnyPublisher<[EventEntity], Never> {
+        func fetch(startDate: Date, endDate: Date, ignoreAllDay: Bool, excludedCalendars: Set<String>) -> AnyPublisher<[EventEntity], Never> {
             invokedFetch = true
             invokedFetchCount += 1
-            invokedFetchParameters = (startDate, endDate, ignoreAllDay)
-            invokedFetchParametersList.append((startDate, endDate, ignoreAllDay))
+            invokedFetchParameters = (startDate, endDate, ignoreAllDay, excludedCalendars)
+            invokedFetchParametersList.append((startDate, endDate, ignoreAllDay, excludedCalendars))
             return stubbedFetchResult
         }
     }

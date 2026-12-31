@@ -19,8 +19,8 @@ struct RootView: View {
         content
             .tint(Color(uiColor: Colors.accent))
             .onReceive(searchDateTypeHandler.$searchDateType) { searchDateType in
-                guard let searchDateType, searchDateType != .custom else { return }
-                model.period = searchDateType
+                guard let searchDateType else { return }
+                model.open(searchDateType)
             }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
                 calendarPermissionViewModel.refresh()

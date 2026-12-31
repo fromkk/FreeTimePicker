@@ -18,8 +18,10 @@ public struct SearchConditions: Equatable {
     public var ignoreWeekends: Bool
     public var ignoreNationalHolidays: Bool
     public var ignoreAllDay: Bool
+    /// Identifiers of the calendars whose events are not looked at. New calendars are included until the user excludes them.
+    public var excludedCalendars: Set<String>
 
-    public init(startTime: Date, endTime: Date, minFreeTime: TimeInterval, transitTime: TimeInterval, ignoreWeekends: Bool, ignoreNationalHolidays: Bool, ignoreAllDay: Bool) {
+    public init(startTime: Date, endTime: Date, minFreeTime: TimeInterval, transitTime: TimeInterval, ignoreWeekends: Bool, ignoreNationalHolidays: Bool, ignoreAllDay: Bool, excludedCalendars: Set<String> = []) {
         self.startTime = startTime
         self.endTime = endTime
         self.minFreeTime = minFreeTime
@@ -27,6 +29,7 @@ public struct SearchConditions: Equatable {
         self.ignoreWeekends = ignoreWeekends
         self.ignoreNationalHolidays = ignoreNationalHolidays
         self.ignoreAllDay = ignoreAllDay
+        self.excludedCalendars = excludedCalendars
     }
 
     /// False when even a day without events is too short for the free time.
@@ -54,7 +57,8 @@ public final class SearchConditionsStore {
             ignoreWeekends: ignoreWeekends,
             // Follows the weekend setting until the user chooses, because 1.0 had one switch for days off.
             ignoreNationalHolidays: value(Bool.self, for: .ignoreNationalHolidays) ?? ignoreWeekends,
-            ignoreAllDay: value(Bool.self, for: .ignoreAllDays) ?? true
+            ignoreAllDay: value(Bool.self, for: .ignoreAllDays) ?? true,
+            excludedCalendars: Set(value([String].self, for: .excludedCalendars) ?? [])
         )
     }
 
@@ -66,6 +70,7 @@ public final class SearchConditionsStore {
         set(conditions.ignoreWeekends, for: .ignoreHolidays)
         set(conditions.ignoreNationalHolidays, for: .ignoreNationalHolidays)
         set(conditions.ignoreAllDay, for: .ignoreAllDays)
+        set(conditions.excludedCalendars.sorted(), for: .excludedCalendars)
     }
 
     private func value<T>(_: T.Type, for key: Constants.SearchParameterKeys) -> T? {

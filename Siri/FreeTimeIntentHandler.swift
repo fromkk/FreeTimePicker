@@ -26,7 +26,7 @@ final class FreeTimePickerIntentHandler: NSObject, FreeTimePickerIntentHandling 
                 return
             }
             let conditions = SearchConditionsStore().load()
-            EventRepository().fetch(startDate: fromDate, endDate: toDate, ignoreAllDay: conditions.ignoreAllDay).sink { [weak self] (events) in
+            EventRepository().fetch(startDate: fromDate, endDate: toDate, ignoreAllDay: conditions.ignoreAllDay, excludedCalendars: conditions.excludedCalendars).sink { [weak self] (events) in
                 guard let self = self else { return }
                 let result = FreeTimeFinder.find(
                     with: self.calculator,

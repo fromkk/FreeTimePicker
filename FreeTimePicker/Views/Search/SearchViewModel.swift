@@ -119,7 +119,7 @@ final class SearchViewModel: ObservableObject {
             to = end
         }
 
-        eventRepository.fetch(startDate: from, endDate: to, ignoreAllDay: ignores.allDay)
+        eventRepository.fetch(startDate: from, endDate: to, ignoreAllDay: ignores.allDay, excludedCalendars: [])
             .sink { [weak self] events in
                 guard let self = self else { return }
                 self.searchFreeTime(

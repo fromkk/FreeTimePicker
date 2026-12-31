@@ -12,7 +12,13 @@ import UI
 
 struct ConditionsView: View {
     @Binding var conditions: SearchConditions
+    let calendarAccounts: [EventCalendarAccount]
     @Environment(\.dismiss) private var dismiss
+
+    /// Calendars that no longer exist are not counted.
+    private var excludedCalendarCount: Int {
+        calendarAccounts.flatMap(\.calendars).count { conditions.excludedCalendars.contains($0.id) }
+    }
 
     var body: some View {
         NavigationStack {
@@ -27,6 +33,18 @@ struct ConditionsView: View {
                     if !conditions.canFindFreeTime {
                         Text("Conditions too short")
                             .foregroundStyle(.red)
+                    }
+                }
+                if !calendarAccounts.isEmpty {
+                    Section {
+                        NavigationLink {
+                            CalendarsView(accounts: calendarAccounts, excludedCalendars: $conditions.excludedCalendars)
+                        } label: {
+                            LabeledContent("Calendars") {
+                                Text(excludedCalendarCount == 0 ? "All calendars" : "\(excludedCalendarCount) excluded")
+                            }
+                        }
+                        .accessibilityIdentifier("calendarsRow")
                     }
                 }
                 Section {

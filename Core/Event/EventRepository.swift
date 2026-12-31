@@ -11,18 +11,23 @@ import EventKit
 import Foundation
 
 public protocol EventRepositoryProtocol {
-    func fetch(startDate: Date, endDate: Date, ignoreAllDay: Bool) -> AnyPublisher<[EventEntity], Never>
+    /// Excluded calendars are given by their identifiers.
+    func fetch(startDate: Date, endDate: Date, ignoreAllDay: Bool, excludedCalendars: Set<String>) -> AnyPublisher<[EventEntity], Never>
 }
 
 public final class EventRepository: EventRepositoryProtocol {
     public init() {}
 
-    public func fetch(startDate: Date, endDate: Date, ignoreAllDay: Bool) -> AnyPublisher<[EventEntity], Never> {
+    public func fetch(startDate: Date, endDate: Date, ignoreAllDay: Bool, excludedCalendars: Set<String>) -> AnyPublisher<[EventEntity], Never> {
         Deferred {
             Future<[EventEntity], Never> { promise in
                 DispatchQueue.global(qos: .userInitiated).async {
                     let store = EKEventStore()
-                    let calendars = store.calendars(for: .event)
+                    let calendars = store.calendars(for: .event).filter { !excludedCalendars.contains($0.calendarIdentifier) }
+                    guard !calendars.isEmpty else {
+                        promise(.success([]))
+                        return
+                    }
                     let predicate = store.predicateForEvents(withStart: startDate, end: endDate, calendars: calendars)
                     let events: [EventEntity] = store.events(matching: predicate).compactMap { event -> EventEntity? in
                         let result = EventEntity(title: event.title ?? "", startDate: event.startDate, endDate: event.endDate, isAllDay: event.isAllDay)

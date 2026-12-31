@@ -15,6 +15,10 @@ struct FreeTimeListView: View {
     var showsMessageBar = false
     @State private var isEditingConditions = false
 
+    private var title: LocalizedStringKey {
+        model.period == .custom ? "Free time" : "Free time in \(model.period.title)"
+    }
+
     var body: some View {
         NavigationStack {
             List {
@@ -23,8 +27,14 @@ struct FreeTimeListView: View {
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                 }
+                if model.period == .custom {
+                    Section {
+                        CustomPeriodRows(period: $model.customPeriod)
+                    }
+                }
                 Section {
                     ConditionsRow(conditions: model.conditions) {
+                        model.reloadCalendars()
                         isEditingConditions = true
                     }
                 } footer: {
@@ -53,10 +63,23 @@ struct FreeTimeListView: View {
                     MessageBar(message: model.message)
                 }
             }
-            .navigationTitle(Text("Free time in \(model.period.title)"))
+            .navigationTitle(Text(title))
+            .toolbar {
+                ToolbarItemGroup(placement: .topBarTrailing) {
+                    if !model.selection.isEmpty {
+                        Button("Clear selection", systemImage: "checklist.unchecked", action: model.clearSelection)
+                            .accessibilityIdentifier("clearSelectionButton")
+                    }
+                    if model.hasFreeTimes {
+                        Button("Select all", systemImage: "checklist.checked", action: model.selectAll)
+                            .disabled(model.isAllSelected)
+                            .accessibilityIdentifier("selectAllButton")
+                    }
+                }
+            }
         }
         .sheet(isPresented: $isEditingConditions) {
-            ConditionsView(conditions: $model.conditions)
+            ConditionsView(conditions: $model.conditions, calendarAccounts: model.calendarAccounts)
         }
     }
 }
@@ -64,20 +87,37 @@ struct FreeTimeListView: View {
 private struct PeriodPicker: View {
     @Binding var period: SearchDateType
 
-    /// Shortcuts and links can also open other periods, such as today.
-    private var periods: [SearchDateType] {
-        let periods: [SearchDateType] = [.thisWeek, .nextWeek, .thisMonth]
-        return periods.contains(period) ? periods : [period] + periods
+    /// Five tabs are too narrow for the full titles in English.
+    private func shortTitle(of period: SearchDateType) -> String {
+        switch period {
+        case .thisMonth: String(localized: "This month tab")
+        case .nextMonth: String(localized: "Next month tab")
+        default: period.title
+        }
     }
 
     var body: some View {
         Picker("Period", selection: $period) {
-            ForEach(periods) { period in
-                Text(period.title).tag(period)
+            ForEach(FreeTimeListModel.periods) { period in
+                Text(shortTitle(of: period))
+                    .accessibilityLabel(period.title)
+                    .tag(period)
             }
         }
         .pickerStyle(.segmented)
         .accessibilityIdentifier("periodPicker")
+    }
+}
+
+private struct CustomPeriodRows: View {
+    @Binding var period: CustomPeriod
+
+    var body: some View {
+        // The app has its own DatePicker for the Mac screens.
+        SwiftUI.DatePicker("First day", selection: $period.firstDay, in: Calendar.current.startOfDay(for: Date())..., displayedComponents: .date)
+            .accessibilityIdentifier("firstDayPicker")
+        SwiftUI.DatePicker("Last day", selection: $period.lastDay, in: period.lastDays, displayedComponents: .date)
+            .accessibilityIdentifier("lastDayPicker")
     }
 }
 

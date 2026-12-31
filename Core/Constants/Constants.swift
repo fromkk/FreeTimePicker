@@ -26,5 +26,6 @@ public enum Constants {
         public static let ignoreAllDays = SearchParameterKeys(rawValue: "ignoreAllDays")
         public static let ignoreHolidays = SearchParameterKeys(rawValue: "ignoreHolidays")
         public static let ignoreNationalHolidays = SearchParameterKeys(rawValue: "ignoreNationalHolidays")
+        public static let excludedCalendars = SearchParameterKeys(rawValue: "excludedCalendars")
     }
 }
