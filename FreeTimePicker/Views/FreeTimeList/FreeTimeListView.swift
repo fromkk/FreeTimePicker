@@ -12,6 +12,7 @@ import UI
 
 struct FreeTimeListView: View {
     @Bindable var model: FreeTimeListModel
+    var showsMessageBar = false
     @State private var isEditingConditions = false
 
     var body: some View {
@@ -46,6 +47,12 @@ struct FreeTimeListView: View {
             .environment(\.defaultMinListRowHeight, 0)
             .scrollContentBackground(.hidden)
             .background(Color(uiColor: Colors.ground))
+            // Must be inside the navigation stack. The list does not scroll clear of a bar outside of it.
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if showsMessageBar {
+                    MessageBar(message: model.message)
+                }
+            }
             .navigationTitle(Text("Free time in \(model.period.title)"))
         }
         .sheet(isPresented: $isEditingConditions) {

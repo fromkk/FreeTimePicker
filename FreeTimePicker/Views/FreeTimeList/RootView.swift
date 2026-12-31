@@ -68,10 +68,7 @@ struct FreeTimeHomeView: View {
                 }
             }
         } else {
-            FreeTimeListView(model: model)
-                .safeAreaInset(edge: .bottom, spacing: 0) {
-                    MessageBar(message: model.message)
-                }
+            FreeTimeListView(model: model, showsMessageBar: true)
         }
     }
 }

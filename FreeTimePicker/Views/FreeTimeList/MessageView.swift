@@ -30,6 +30,8 @@ struct MessageBar: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding()
         .background(.bar)
+        // The bar stays on screen, so larger text would leave too little room for the list.
+        .dynamicTypeSize(...DynamicTypeSize.accessibility1)
     }
 }
 

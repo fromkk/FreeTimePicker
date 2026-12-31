@@ -28,4 +28,12 @@ struct FreeTimeListPageObjects: PageObjectRepresentable {
     func tapNextWeek() {
         periods.element(boundBy: 1).tap()
     }
+
+    /// Drags in the upper part of the list, because the bar can cover the middle of the screen.
+    func scroll(down: Bool) {
+        let list = application.collectionViews.firstMatch
+        let lower = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45))
+        let upper = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.2))
+        (down ? lower : upper).press(forDuration: 0.05, thenDragTo: down ? upper : lower)
+    }
 }
