@@ -99,4 +99,66 @@ final class FreeTimeFinderTests: XCTestCase {
             XCTAssertEqual(result.count, 0)
         }
     }
+
+    // MARK: - Overlapping events
+
+    func testShorterEventInsideLongerEvent() {
+        assertFreeTimes(events: [event(10, 15), event(11, 12)], expected: [(at(9), at(10)), (at(15), at(20))])
+    }
+
+    func testFreeTimeAfterNestedEventStartsAtLatestEnd() {
+        assertFreeTimes(events: [event(10, 15), event(11, 12), event(17, 18)], expected: [(at(9), at(10)), (at(15), at(17)), (at(18), at(20))])
+    }
+
+    func testPartiallyOverlappingEvents() {
+        assertFreeTimes(events: [event(10, 13), event(12, 15)], expected: [(at(9), at(10)), (at(15), at(20))])
+    }
+
+    func testUnsortedEvents() {
+        assertFreeTimes(events: [event(17, 18), event(11, 12), event(10, 15)], expected: [(at(9), at(10)), (at(15), at(17)), (at(18), at(20))])
+    }
+
+    func testOverlappingEventsWithTransitTime() {
+        assertFreeTimes(events: [event(10, 15), event(11, 12)], transitTime: 30 * 60, expected: [(at(15, 30), at(19, 30))])
+    }
+
+    // MARK: - Events crossing the search range
+
+    func testEventContinuingFromBeforeRange() {
+        assertFreeTimes(events: [event(7, 11), event(8, 10)], expected: [(at(11), at(20))])
+    }
+
+    func testEventContinuingFromPreviousDay() {
+        let overnight = EventEntity(title: "overnight", startDate: at(22, day: 19), endDate: at(11), isAllDay: false)
+        assertFreeTimes(events: [overnight, event(9, 10)], expected: [(at(11), at(20))])
+    }
+
+    func testEventCrossingEndOfRange() {
+        assertFreeTimes(events: [event(18, 22), event(19, 20)], expected: [(at(9), at(18))])
+    }
+
+    func testEventCoveringWholeRange() {
+        assertFreeTimes(events: [event(8, 21), event(10, 11)], expected: [])
+    }
+
+    func testEventsTouchingRangeBoundaries() {
+        assertFreeTimes(events: [event(8, 9), event(20, 21)], expected: [(at(9), at(20))])
+    }
+
+    // MARK: - Helpers
+
+    private func at(_ hour: Int, _ minute: Int = 0, day: Int = 20) -> Date {
+        DateCreator.create(year: 2020, month: 2, day: day, hour: hour, minute: minute)
+    }
+
+    private func event(_ startHour: Int, _ endHour: Int) -> EventEntity {
+        .init(title: "event", startDate: at(startHour), endDate: at(endHour), isAllDay: false)
+    }
+
+    /// Searches 9:00-20:00 on 2020-02-20 for at least one hour of free time.
+    private func assertFreeTimes(events: [EventEntity], transitTime: TimeInterval = 0, expected: [(Date, Date)], file: StaticString = #file, line: UInt = #line) {
+        let result = FreeTimeFinder.find(with: EventDateCalculator(), in: events, from: at(9), to: at(20), startTime: at(9), endTime: at(20), freeTime: 60 * 60, transitTime: transitTime, ignoreAllDay: false, ignoreHolidays: true)
+        XCTAssertEqual(result.map { $0.0 }, expected.map { $0.0 }, "start dates", file: file, line: line)
+        XCTAssertEqual(result.map { $0.1 }, expected.map { $0.1 }, "end dates", file: file, line: line)
+    }
 }

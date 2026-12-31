@@ -20,70 +20,31 @@ public final class FreeTimeFinder {
                 return
             }
 
-            var todaysResult: Result = []
             let eventsOfTheDay = events.search(in: start, and: end)
-            defer {
-                if eventsOfTheDay.count == 0, todaysResult.count == 0 {
-                    let timeInterval = start.distance(to: end)
-                    if timeInterval >= minFreeTime {
-                        todaysResult.append((start, end))
-                    }
-                }
-                result.append(contentsOf: todaysResult)
+            // A day that has only all-day events is skipped when all-day events are ignored.
+            if ignoreAllDay, !eventsOfTheDay.isEmpty, eventsOfTheDay.allSatisfy({ $0.isAllDay }) {
+                return
             }
-            if eventsOfTheDay.count == 0 {
-                let timeInterval = start.distance(to: end)
-                if timeInterval >= minFreeTime {
-                    todaysResult.append((start, end))
-                }
-            } else if eventsOfTheDay.count == 1, let first = eventsOfTheDay.first {
-                if ignoreAllDay, first.isAllDay {
-                    return
-                }
 
-                self.first(with: calculator, at: start, with: first, minFreeTime: minFreeTime, in: &todaysResult)
-                self.end(with: calculator, at: end, with: first, minFreeTime: minFreeTime, in: &todaysResult)
-            } else {
-                eventsOfTheDay.enumerated().forEach { offset, event in
-                    if ignoreAllDay, event.isAllDay {
-                        return
-                    }
+            let busyEvents = eventsOfTheDay
+                .filter { !(ignoreAllDay && $0.isAllDay) }
+                .sorted { $0.startDate < $1.startDate }
 
-                    if offset == 0 {
-                        self.first(with: calculator, at: start, with: event, minFreeTime: minFreeTime, in: &todaysResult)
-                    } else {
-                        let preEvent = eventsOfTheDay[offset - 1]
-                        self.between(with: calculator, preEvent: preEvent, currentEvent: event, minFreeTime: minFreeTime, in: &todaysResult)
-                    }
-                    if offset == eventsOfTheDay.count - 1 {
-                        self.end(with: calculator, at: end, with: event, minFreeTime: minFreeTime, in: &todaysResult)
-                    }
-                }
+            // The latest end date so far, because a longer event can outlast the events that start after it.
+            var freeFrom = start
+            for event in busyEvents {
+                appendFreeTime(from: freeFrom, to: event.startDate, minFreeTime: minFreeTime, in: &result)
+                freeFrom = max(freeFrom, event.endDate)
             }
+            appendFreeTime(from: freeFrom, to: end, minFreeTime: minFreeTime, in: &result)
         }
 
         return result.map { adjust(dates: $0, withTransit: transitTime) }
     }
 
-    private static func first(with calculator: EventDateCalculator, at date: Date, with event: EventEntity, minFreeTime: TimeInterval, in result: inout Result) {
-        let startTimeIntervalOfTheDay = calculator.startTimeInterval(at: date, for: event)
-        if startTimeIntervalOfTheDay >= minFreeTime {
-            result.append((date, event.startDate))
-        }
-    }
-
-    private static func end(with calculator: EventDateCalculator, at date: Date, with event: EventEntity, minFreeTime: TimeInterval, in result: inout Result) {
-        let endTimeIntervalOfTheDay = calculator.endTimeInterval(at: date, for: event)
-        if endTimeIntervalOfTheDay >= minFreeTime {
-            result.append((event.endDate, date))
-        }
-    }
-
-    private static func between(with calculator: EventDateCalculator, preEvent: EventEntity, currentEvent: EventEntity, minFreeTime: TimeInterval, in result: inout Result) {
-        let timeInterval = calculator.timeInterval(from: preEvent, to: currentEvent)
-        if timeInterval >= minFreeTime {
-            result.append((preEvent.endDate, currentEvent.startDate))
-        }
+    private static func appendFreeTime(from: Date, to: Date, minFreeTime: TimeInterval, in result: inout Result) {
+        guard from < to, from.distance(to: to) >= minFreeTime else { return }
+        result.append((from, to))
     }
 
     private static func adjust(dates: (Date, Date), withTransit transitTime: TimeInterval) -> (Date, Date) {
