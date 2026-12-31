@@ -18,23 +18,27 @@ public final class CalendarPermissionRepository: CalendarPermissionRepositoryPro
     public init() {}
 
     public func request(_ callback: @escaping (Bool) -> Void) {
-        let status = EKEventStore.authorizationStatus(for: .event)
-        handleAuthorizationStatus(status, callback: callback)
+        switch EKEventStore.authorizationStatus(for: .event) {
+        case .authorized: // Same value as .fullAccess on iOS 17 or later.
+            callback(true)
+        case .denied, .restricted:
+            callback(false)
+        default: // Not determined, or write-only access that can be upgraded to full access.
+            requestFullAccess(callback)
+        }
     }
 
-    private func handleAuthorizationStatus(_ status: EKAuthorizationStatus, callback: @escaping (Bool) -> Void) {
-        switch status {
-        case .authorized:
-            callback(true)
-        case .notDetermined:
-            EKEventStore().requestAccess(to: .event) { _, _ in
-                let status = EKEventStore.authorizationStatus(for: .event)
-                DispatchQueue.main.async {
-                    self.handleAuthorizationStatus(status, callback: callback)
-                }
+    private func requestFullAccess(_ callback: @escaping (Bool) -> Void) {
+        let store = EKEventStore()
+        let completion: (Bool, Error?) -> Void = { isGranted, _ in
+            DispatchQueue.main.async {
+                callback(isGranted)
             }
-        default:
-            callback(false)
+        }
+        if #available(iOS 17.0, macCatalyst 17.0, *) {
+            store.requestFullAccessToEvents(completion: completion)
+        } else {
+            store.requestAccess(to: .event, completion: completion)
         }
     }
 }

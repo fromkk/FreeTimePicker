@@ -17,7 +17,11 @@ final class FreeTimeConverterTests: XCTestCase {
         if Locale.current.regionCode == "JP", Locale.current.languageCode == "ja" {
             XCTAssertEqual(string, "2020年2月20日(木) 15:30〜2020年2月20日(木) 17:00")
         } else if Locale.current.regionCode == "US", Locale.current.languageCode == "en" {
-            XCTAssertEqual(string, "Thu, Feb 20, 2020, 3:30 PM - Thu, Feb 20, 2020, 5:00 PM")
+            // The separator between date and time, and the space before AM/PM, depend on the iOS version.
+            XCTAssertTrue([
+                "Thu, Feb 20, 2020, 3:30 PM - Thu, Feb 20, 2020, 5:00 PM",
+                "Thu, Feb 20, 2020 at 3:30 PM - Thu, Feb 20, 2020 at 5:00 PM"
+            ].contains(string.replacingOccurrences(of: "\u{202F}", with: " ")), string)
         }
     }
 }

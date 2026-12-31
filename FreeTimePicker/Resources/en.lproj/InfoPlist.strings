@@ -6,5 +6,6 @@
   Copyright © 2020 fromKK. All rights reserved.
 */
 
+"NSCalendarsFullAccessUsageDescription" = "Access your calendar to find free time.";
 "NSCalendarsUsageDescription" = "Access your calendar to find free time.";
 "CFBundleDisplayName" = "Pity";

@@ -35,6 +35,8 @@
 	<string>${ADMOB_BANNER_UNIT_ID}</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Use calendar for check free time.</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>Use calendar for check free time.</string>
 	<key>NSUserActivityTypes</key>

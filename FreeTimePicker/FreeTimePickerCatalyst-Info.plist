@@ -22,6 +22,8 @@
 	<string>public.app-category.lifestyle</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Use calendar for check free time.</string>
 	<key>NSCalendarsUsageDescription</key>
 	<string>Use calendar for check free time.</string>
 	<key>NSSiriUsageDescription</key>
