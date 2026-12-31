@@ -7,7 +7,8 @@
 //
 
 #if !targetEnvironment(macCatalyst)
-    import Firebase
+    import FirebaseCore
+    import GoogleMobileAds
 #endif
 import UIKit
 
@@ -16,7 +17,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
     func application(_: UIApplication, didFinishLaunchingWithOptions _: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
         #if !targetEnvironment(macCatalyst)
             FirebaseApp.configure()
-            GADMobileAds.sharedInstance().start(completionHandler: nil)
+            MobileAds.shared.start()
         #endif
         return true
     }

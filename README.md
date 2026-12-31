@@ -12,8 +12,10 @@ Search | Detail
 
 ## Environment
 
-- macOS Catalina 10.15.3（19D76）
-- Xcode Version 11.3.1 (11C504)
+- Xcode Version 27.3 (27C47)
+- iOS 15.0 or later
+
+Dependencies (Firebase Analytics, Google Mobile Ads) are managed with Swift Package Manager. Open `FreeTimePicker.xcworkspace` and Xcode resolves them automatically.
 
 ## Ready
 

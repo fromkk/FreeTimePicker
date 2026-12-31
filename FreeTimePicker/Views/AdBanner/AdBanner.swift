@@ -14,7 +14,7 @@ import UIKit
 
 #if !targetEnvironment(macCatalyst)
     final class AdBannerViewController: UIViewController {
-        private lazy var request = GADRequest()
+        private lazy var request = Request()
         private var isUITest: Bool {
             ProcessInfo.processInfo.environment["UITest"] == "1"
         }
@@ -43,8 +43,8 @@ import UIKit
             }
         }
 
-        lazy var bannerView: GADBannerView = {
-            let bannerView = GADBannerView(adSize: kGADAdSizeBanner)
+        lazy var bannerView: BannerView = {
+            let bannerView = BannerView(adSize: AdSizeBanner)
             bannerView.adUnitID = adUnitID
             bannerView.rootViewController = self
             return bannerView
