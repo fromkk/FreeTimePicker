@@ -9,52 +9,75 @@
 import XCTest
 
 class TimePickerUITests: XCTestCase {
+    private var application: XCUIApplication!
+    private var list: FreeTimeListPageObjects!
+
     override func setUp() {
         continueAfterFailure = false
-        let app = XCUIApplication()
-        app.launchEnvironment = ["UITest": "1"]
-        app.launch()
-        handleCalendarPermission()
+        application = XCUIApplication()
+        application.launch()
+        list = FreeTimeListPageObjects(application: application)
+        allowCalendarAccess()
     }
 
-    private func handleCalendarPermission() {
-        // "OK" is used before iOS 17.
-        let titles = ["Allow Full Access", "フルアクセスを許可", "OK"]
+    /// The system asks only after the button in the app is tapped, and only once for each installation.
+    private func allowCalendarAccess() {
+        guard list.permissionButton.waitForExistence(timeout: 5) else { return }
+        takeScreenShot("permission")
+        list.permissionButton.tap()
+
         let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let titles = ["Allow Full Access", "フルアクセスを許可"]
         let allowButton = springboard.alerts.buttons.matching(NSPredicate(format: "label IN %@", titles)).firstMatch
-        if allowButton.waitForExistence(timeout: 5) {
-            allowButton.tap()
-        }
+        XCTAssertTrue(allowButton.waitForExistence(timeout: 5))
+        allowButton.tap()
     }
 
-    func testSearch() {
-        takeScreenShot("launch")
-        let application = XCUIApplication()
-        if application.buttons["completionButton"].exists {
-            application.buttons["completionButton"].tap()
-        }
+    func testSelectAndCopy() {
+        XCTAssertTrue(list.conditionsButton.waitForExistence(timeout: 10))
+        list.tapNextWeek()
 
-        let searchView = SearchViewPageObjects(application: application)
-        searchView.tapNextWeek()
-        takeScreenShot("tapNextWeek")
-        searchView.tapSearchButton()
+        let row = list.freeTimeRows.firstMatch
+        XCTAssertTrue(row.waitForExistence(timeout: 5))
+        XCTAssertFalse(list.copyButton.exists)
+        row.tap()
+        XCTAssertTrue(list.message.waitForExistence(timeout: 5))
+        XCTAssertTrue(row.isSelected)
+        takeScreenShot("selected")
 
-        let detailView = DetailViewPageObjects(application: application)
+        let copyTitle = list.copyButton.label
+        list.copyButton.tap()
+        expectation(for: NSPredicate(format: "label != %@", copyTitle), evaluatedWith: list.copyButton)
+        waitForExpectations(timeout: 5)
+        XCTAssertTrue(list.shareButton.isHittable)
 
-        let predicate = NSPredicate(format: "exists == true")
-        let expectation = XCTNSPredicateExpectation(predicate: predicate, object: detailView.textView)
-        wait(for: [expectation], timeout: 3.0)
+        row.tap()
+        XCTAssertTrue(list.message.waitForNonExistence(timeout: 5))
+    }
 
-        takeScreenShot("detailView")
-        detailView.tapShareButton()
-        sleep(1)
-        takeScreenShot("share")
+    func testConditionsChangeTheList() {
+        XCTAssertTrue(list.conditionsButton.waitForExistence(timeout: 10))
+        list.tapNextWeek()
+        XCTAssertTrue(list.freeTimeRows.firstMatch.waitForExistence(timeout: 5))
+        let firstDay = list.dayTitles.firstMatch
+        let title = firstDay.label
 
-        detailView.closeShareView()
+        toggleWeekends()
+        takeScreenShot("weekends included")
+        // The week starts on Sunday, which appears before Monday.
+        XCTAssertNotEqual(firstDay.label, title)
 
-        detailView.tapCloseButton()
+        // The conditions are saved, so put them back for the next test.
+        toggleWeekends()
+        XCTAssertEqual(firstDay.label, title)
+    }
 
-        searchView.tapToday()
-        searchView.tapSearchButton()
+    private func toggleWeekends() {
+        list.conditionsButton.tap()
+        XCTAssertTrue(list.weekendsSwitch.waitForExistence(timeout: 5))
+        list.weekendsSwitch.tap()
+        takeScreenShot("conditions")
+        list.doneButton.tap()
+        XCTAssertTrue(list.doneButton.waitForNonExistence(timeout: 5))
     }
 }

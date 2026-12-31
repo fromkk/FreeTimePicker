@@ -10,35 +10,44 @@ import Combine
 import EventKit
 import Foundation
 
+public enum CalendarAccess {
+    case granted
+    /// The user can still be asked.
+    case notRequested
+    case denied
+}
+
 public protocol CalendarPermissionRepositoryProtocol {
+    var access: CalendarAccess { get }
     func request(_ callback: @escaping (Bool) -> Void)
 }
 
 public final class CalendarPermissionRepository: CalendarPermissionRepositoryProtocol {
     public init() {}
 
-    public func request(_ callback: @escaping (Bool) -> Void) {
+    public var access: CalendarAccess {
         switch EKEventStore.authorizationStatus(for: .event) {
-        case .authorized: // Same value as .fullAccess on iOS 17 or later.
-            callback(true)
+        case .fullAccess:
+            return .granted
         case .denied, .restricted:
-            callback(false)
+            return .denied
         default: // Not determined, or write-only access that can be upgraded to full access.
-            requestFullAccess(callback)
+            return .notRequested
         }
     }
 
-    private func requestFullAccess(_ callback: @escaping (Bool) -> Void) {
-        let store = EKEventStore()
-        let completion: (Bool, Error?) -> Void = { isGranted, _ in
-            DispatchQueue.main.async {
-                callback(isGranted)
+    public func request(_ callback: @escaping (Bool) -> Void) {
+        switch access {
+        case .granted:
+            callback(true)
+        case .denied:
+            callback(false)
+        case .notRequested:
+            EKEventStore().requestFullAccessToEvents { isGranted, _ in
+                DispatchQueue.main.async {
+                    callback(isGranted)
+                }
             }
-        }
-        if #available(iOS 17.0, macCatalyst 17.0, *) {
-            store.requestFullAccessToEvents(completion: completion)
-        } else {
-            store.requestAccess(to: .event, completion: completion)
         }
     }
 }
@@ -48,6 +57,10 @@ public final class CalendarPermissionRepository: CalendarPermissionRepositoryPro
         public var stubbedIsGranted: Bool
         public init(stubbedIsGranted: Bool) {
             self.stubbedIsGranted = stubbedIsGranted
+        }
+
+        public var access: CalendarAccess {
+            stubbedIsGranted ? .granted : .denied
         }
 
         public func request(_ callback: @escaping (Bool) -> Void) {
@@ -60,13 +73,24 @@ public final class CalendarPermissionViewModel: ObservableObject {
     private let repository: CalendarPermissionRepositoryProtocol
     public init(repository: CalendarPermissionRepositoryProtocol) {
         self.repository = repository
+        access = repository.access
     }
 
+    @Published public private(set) var access: CalendarAccess
     @Published public var isGranted: Bool = false
 
     public func request() {
         repository.request { [weak self] isGranted in
             self?.isGranted = isGranted
+            self?.access = isGranted ? .granted : .denied
         }
+    }
+
+    /// Reads the current access without asking the user.
+    public func refresh() {
+        // Right after the user allows access, the system can still report the old status for a moment.
+        // Access never goes away while the app runs, because the system quits the app when the user turns it off.
+        guard access != .granted else { return }
+        access = repository.access
     }
 }

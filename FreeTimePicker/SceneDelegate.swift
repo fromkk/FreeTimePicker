@@ -20,9 +20,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func scene(_ scene: UIScene, willConnectTo _: UISceneSession, options: UIScene.ConnectionOptions) {
         // Use a UIHostingController as window root view controller.
         if let windowScene = scene as? UIWindowScene {
-            let bannerUnitID = Bundle.main.infoDictionary?["GADBannerUnitIdentifier"] as? String
-
             #if targetEnvironment(macCatalyst)
+                let bannerUnitID = Bundle.main.infoDictionary?["GADBannerUnitIdentifier"] as? String
                 let contentView = ContentView(
                     calendarPermissionViewModel: .init(repository: CalendarPermissionRepository()),
                     bannerUnitID: bannerUnitID
@@ -31,11 +30,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 .environmentObject(searchViewModelTouchBar)
                 windowScene.touchBar = searchViewModelTouchBar.makeTouchBar()
             #else
-                let contentView = ContentView(
-                    calendarPermissionViewModel: .init(repository: CalendarPermissionRepository()),
-                    bannerUnitID: bannerUnitID
-                )
-                .environmentObject(searchDateTypeHandler)
+                let contentView = RootView(calendarPermissionViewModel: .init(repository: CalendarPermissionRepository()))
+                    .environmentObject(searchDateTypeHandler)
             #endif
 
             let window = UIWindow(windowScene: windowScene)

@@ -157,7 +157,9 @@ final class SearchViewModel: ObservableObject {
             freeTime: freeTime,
             transitTime: transitTime,
             ignoreAllDay: ignoreAllDays,
-            ignoreHolidays: ignoreHolidays
+            ignoreHolidays: ignoreHolidays,
+            ignoreNationalHolidays: ignoreHolidays && JapaneseHolidays.isAvailable,
+            notBefore: Date().roundedUp(toMinutes: 15)
         )
         hasResults = result.count > 0
         noResults = result.count == 0

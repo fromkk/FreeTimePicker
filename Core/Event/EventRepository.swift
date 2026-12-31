@@ -25,7 +25,7 @@ public final class EventRepository: EventRepositoryProtocol {
                     let calendars = store.calendars(for: .event)
                     let predicate = store.predicateForEvents(withStart: startDate, end: endDate, calendars: calendars)
                     let events: [EventEntity] = store.events(matching: predicate).compactMap { event -> EventEntity? in
-                        let result = EventEntity(title: event.title, startDate: event.startDate, endDate: event.endDate, isAllDay: event.isAllDay)
+                        let result = EventEntity(title: event.title ?? "", startDate: event.startDate, endDate: event.endDate, isAllDay: event.isAllDay)
                         if ignoreAllDay {
                             if !event.isAllDay {
                                 return result

@@ -4,7 +4,7 @@ This is iOS application for search free time in your calendar.
 
 ![ogb](images/ogp.png)
 
-[![Build Status](https://app.bitrise.io/app/1e5ee18b31a8c2b1/status.svg?token=A0DCFVC9_LGYtl_d7QhUgQ&branch=master)](https://app.bitrise.io/app/1e5ee18b31a8c2b1)
+[![Build Status](https://app.bitrise.io/app/1e5ee18b31a8c2b1/status.svg?token=A0DCFVC9_LGYtl_d7QhUgQ&branch=main)](https://app.bitrise.io/app/1e5ee18b31a8c2b1)
 
 Search | Detail
 -------|--------
@@ -13,7 +13,7 @@ Search | Detail
 ## Environment
 
 - Xcode Version 27.3 (27C47)
-- iOS 15.0 or later
+- iOS 18.0 or later
 
 Dependencies (Firebase Analytics, Google Mobile Ads) are managed with Swift Package Manager. Open `FreeTimePicker.xcworkspace` and Xcode resolves them automatically.
 

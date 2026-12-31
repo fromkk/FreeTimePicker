@@ -37,8 +37,6 @@
 	<true/>
 	<key>NSCalendarsFullAccessUsageDescription</key>
 	<string>Use calendar for check free time.</string>
-	<key>NSCalendarsUsageDescription</key>
-	<string>Use calendar for check free time.</string>
 	<key>NSUserActivityTypes</key>
 	<array>
 		<string>FreeTimePickerIntent</string>

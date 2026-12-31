@@ -28,4 +28,11 @@ extension Date {
         addingDateComponents.day = 1
         return calendar.date(byAdding: addingDateComponents, to: calendar.startOfDay(for: self))!.advanced(by: -1)
     }
+
+    /// The next time whose minutes are a multiple of the given minutes, or the date itself.
+    public func roundedUp(toMinutes minutes: Int, calendar: Calendar = .init(identifier: .gregorian), timeZone: TimeZone = .current) -> Date {
+        let startOfDay = self.startOfDay(calendar: calendar, timeZone: timeZone)
+        let step = TimeInterval(minutes * 60)
+        return startOfDay.addingTimeInterval((startOfDay.distance(to: self) / step).rounded(.up) * step)
+    }
 }
