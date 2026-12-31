@@ -7,8 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		16537D3F5294836D8B98F1F6 /* Pods_FreeTimePickerTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 609F699960D6E4607A76C9D1 /* Pods_FreeTimePickerTests.framework */; };
-		82DE2EC122DA9808BB6866A5 /* Pods_FreeTimePicker.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 446D33727B87E0B32039A119 /* Pods_FreeTimePicker.framework */; };
+		28C53BFAAB2EAE6F0DF9A17D /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 52613818D1131CD9B11855D3 /* GoogleMobileAds */; };
 		AD001B5B240C70DD0099991C /* MenuProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD001B5A240C70DD0099991C /* MenuProvider.swift */; };
 		AD034AF423EBE8ED00415E9A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD034AF323EBE8ED00415E9A /* AppDelegate.swift */; };
 		AD034AF623EBE8ED00415E9A /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD034AF523EBE8ED00415E9A /* SceneDelegate.swift */; };
@@ -123,7 +122,7 @@
 		ADFF52042403C56F00768C36 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = AD034B3023EBF4C000415E9A /* Localizable.strings */; };
 		ADFF52062403C8B100768C36 /* URLHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADFF52052403C8B100768C36 /* URLHandler.swift */; };
 		ADFF52072403C8B100768C36 /* URLHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADFF52052403C8B100768C36 /* URLHandler.swift */; };
-		CDD021BFF8538E40501AC744 /* Pods_FreeTimePicker_FreeTimePickerUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 8FB7DDE30C452CC67E47600B /* Pods_FreeTimePicker_FreeTimePickerUITests.framework */; };
+		BDEB6E7C00B8BBEC506D29DB /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 334FF5A261853D8192C15E3C /* FirebaseAnalytics */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -271,11 +270,6 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		25E87D2799D8AE1881C393FF /* Pods-FreeTimePicker-FreeTimePickerUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FreeTimePicker-FreeTimePickerUITests.release.xcconfig"; path = "Target Support Files/Pods-FreeTimePicker-FreeTimePickerUITests/Pods-FreeTimePicker-FreeTimePickerUITests.release.xcconfig"; sourceTree = "<group>"; };
-		406EEAD0246379A5C120F186 /* Pods-FreeTimePicker.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FreeTimePicker.release.xcconfig"; path = "Target Support Files/Pods-FreeTimePicker/Pods-FreeTimePicker.release.xcconfig"; sourceTree = "<group>"; };
-		446D33727B87E0B32039A119 /* Pods_FreeTimePicker.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_FreeTimePicker.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		609F699960D6E4607A76C9D1 /* Pods_FreeTimePickerTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_FreeTimePickerTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		8FB7DDE30C452CC67E47600B /* Pods_FreeTimePicker_FreeTimePickerUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_FreeTimePicker_FreeTimePickerUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		AD001B5A240C70DD0099991C /* MenuProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuProvider.swift; sourceTree = "<group>"; };
 		AD034AF023EBE8ED00415E9A /* Pity.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pity.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AD034AF323EBE8ED00415E9A /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -374,10 +368,6 @@
 		ADFF51F52403BE9B00768C36 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		ADFF52022403C0AB00768C36 /* DateTypeButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateTypeButton.swift; sourceTree = "<group>"; };
 		ADFF52052403C8B100768C36 /* URLHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLHandler.swift; sourceTree = "<group>"; };
-		C585CC9C31F635894A37B6F8 /* Pods-FreeTimePickerTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FreeTimePickerTests.release.xcconfig"; path = "Target Support Files/Pods-FreeTimePickerTests/Pods-FreeTimePickerTests.release.xcconfig"; sourceTree = "<group>"; };
-		D72B53753BE543FABC3A830D /* Pods-FreeTimePicker-FreeTimePickerUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FreeTimePicker-FreeTimePickerUITests.debug.xcconfig"; path = "Target Support Files/Pods-FreeTimePicker-FreeTimePickerUITests/Pods-FreeTimePicker-FreeTimePickerUITests.debug.xcconfig"; sourceTree = "<group>"; };
-		E191C25D9467BC1A22EBBB8E /* Pods-FreeTimePickerTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FreeTimePickerTests.debug.xcconfig"; path = "Target Support Files/Pods-FreeTimePickerTests/Pods-FreeTimePickerTests.debug.xcconfig"; sourceTree = "<group>"; };
-		FDABE829E3416967C5669991 /* Pods-FreeTimePicker.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-FreeTimePicker.debug.xcconfig"; path = "Target Support Files/Pods-FreeTimePicker/Pods-FreeTimePicker.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -387,7 +377,8 @@
 			files = (
 				AD97445D23EFE5B600EACECB /* UI.framework in Frameworks */,
 				ADBE610223F53C8F009A7FE5 /* Core.framework in Frameworks */,
-				82DE2EC122DA9808BB6866A5 /* Pods_FreeTimePicker.framework in Frameworks */,
+				BDEB6E7C00B8BBEC506D29DB /* FirebaseAnalytics in Frameworks */,
+				28C53BFAAB2EAE6F0DF9A17D /* GoogleMobileAds in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -395,7 +386,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				16537D3F5294836D8B98F1F6 /* Pods_FreeTimePickerTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -403,7 +393,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				CDD021BFF8538E40501AC744 /* Pods_FreeTimePicker_FreeTimePickerUITests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -459,19 +448,6 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		7620C16DA86860A5ECA630A7 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				D72B53753BE543FABC3A830D /* Pods-FreeTimePicker-FreeTimePickerUITests.debug.xcconfig */,
-				25E87D2799D8AE1881C393FF /* Pods-FreeTimePicker-FreeTimePickerUITests.release.xcconfig */,
-				E191C25D9467BC1A22EBBB8E /* Pods-FreeTimePickerTests.debug.xcconfig */,
-				C585CC9C31F635894A37B6F8 /* Pods-FreeTimePickerTests.release.xcconfig */,
-				FDABE829E3416967C5669991 /* Pods-FreeTimePicker.debug.xcconfig */,
-				406EEAD0246379A5C120F186 /* Pods-FreeTimePicker.release.xcconfig */,
-			);
-			path = Pods;
-			sourceTree = "<group>";
-		};
 		AD034AE723EBE8ED00415E9A = {
 			isa = PBXGroup;
 			children = (
@@ -486,7 +462,6 @@
 				ADFF51EF2403BE9B00768C36 /* Today */,
 				AD034AF123EBE8ED00415E9A /* Products */,
 				ADD520A323F54C2E00715473 /* Frameworks */,
-				7620C16DA86860A5ECA630A7 /* Pods */,
 			);
 			sourceTree = "<group>";
 		};
@@ -794,9 +769,6 @@
 		ADD520A323F54C2E00715473 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
-				446D33727B87E0B32039A119 /* Pods_FreeTimePicker.framework */,
-				8FB7DDE30C452CC67E47600B /* Pods_FreeTimePicker_FreeTimePickerUITests.framework */,
-				609F699960D6E4607A76C9D1 /* Pods_FreeTimePickerTests.framework */,
 				ADFF51ED2403BE9B00768C36 /* NotificationCenter.framework */,
 			);
 			name = Frameworks;
@@ -882,15 +854,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = AD034B1A23EBE8EE00415E9A /* Build configuration list for PBXNativeTarget "FreeTimePicker" */;
 			buildPhases = (
-				0849EE39B86FAA43B3AE8C74 /* [CP] Check Pods Manifest.lock */,
-				ADC1658D23F7C0AC00B98191 /* SwiftFormat */,
-				ADC1658E23F7C0BF00B98191 /* SwiftLint */,
 				AD034AEC23EBE8ED00415E9A /* Sources */,
 				AD034AED23EBE8ED00415E9A /* Frameworks */,
 				AD034AEE23EBE8ED00415E9A /* Resources */,
 				AD97446223EFE5B600EACECB /* Embed Frameworks */,
 				ADD5209D23F543D000715473 /* Embed App Extensions */,
-				77CC66DF19D40C3A79F20F52 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -901,6 +869,10 @@
 				ADFF51F72403BE9B00768C36 /* PBXTargetDependency */,
 			);
 			name = FreeTimePicker;
+			packageProductDependencies = (
+				334FF5A261853D8192C15E3C /* FirebaseAnalytics */,
+				52613818D1131CD9B11855D3 /* GoogleMobileAds */,
+			);
 			productName = TimePicker;
 			productReference = AD034AF023EBE8ED00415E9A /* Pity.app */;
 			productType = "com.apple.product-type.application";
@@ -909,7 +881,6 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = AD034B1D23EBE8EE00415E9A /* Build configuration list for PBXNativeTarget "FreeTimePickerTests" */;
 			buildPhases = (
-				FA9D72931D4889EAAEF931E9 /* [CP] Check Pods Manifest.lock */,
 				AD034B0223EBE8EE00415E9A /* Sources */,
 				AD034B0323EBE8EE00415E9A /* Frameworks */,
 				AD034B0423EBE8EE00415E9A /* Resources */,
@@ -928,11 +899,9 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = AD034B2023EBE8EE00415E9A /* Build configuration list for PBXNativeTarget "FreeTimePickerUITests" */;
 			buildPhases = (
-				21D7F949BDC28B965E09E2B1 /* [CP] Check Pods Manifest.lock */,
 				AD034B0D23EBE8EE00415E9A /* Sources */,
 				AD034B0E23EBE8EE00415E9A /* Frameworks */,
 				AD034B0F23EBE8EE00415E9A /* Resources */,
-				3242D351A3310143E56E6DB4 /* [CP] Embed Pods Frameworks */,
 			);
 			buildRules = (
 			);
@@ -1107,6 +1076,10 @@
 				ja,
 			);
 			mainGroup = AD034AE723EBE8ED00415E9A;
+			packageReferences = (
+				B8901FE7E6DA276A2D76B04F /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				4E5E2C7D04DC9EC8265B262F /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+			);
 			productRefGroup = AD034AF123EBE8ED00415E9A /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -1207,145 +1180,6 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
-
-/* Begin PBXShellScriptBuildPhase section */
-		0849EE39B86FAA43B3AE8C74 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-FreeTimePicker-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		21D7F949BDC28B965E09E2B1 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-FreeTimePicker-FreeTimePickerUITests-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-		3242D351A3310143E56E6DB4 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-FreeTimePicker-FreeTimePickerUITests/Pods-FreeTimePicker-FreeTimePickerUITests-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-FreeTimePicker-FreeTimePickerUITests/Pods-FreeTimePicker-FreeTimePickerUITests-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-FreeTimePicker-FreeTimePickerUITests/Pods-FreeTimePicker-FreeTimePickerUITests-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		77CC66DF19D40C3A79F20F52 /* [CP] Embed Pods Frameworks */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-FreeTimePicker/Pods-FreeTimePicker-frameworks-${CONFIGURATION}-input-files.xcfilelist",
-			);
-			name = "[CP] Embed Pods Frameworks";
-			outputFileListPaths = (
-				"${PODS_ROOT}/Target Support Files/Pods-FreeTimePicker/Pods-FreeTimePicker-frameworks-${CONFIGURATION}-output-files.xcfilelist",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-FreeTimePicker/Pods-FreeTimePicker-frameworks.sh\"\n";
-			showEnvVarsInLog = 0;
-		};
-		ADC1658D23F7C0AC00B98191 /* SwiftFormat */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = SwiftFormat;
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/SwiftFormat/CommandLineTool/swiftformat\" \\\n\"${SRCROOT}/FreeTimePicker\"\n\n\"${PODS_ROOT}/SwiftFormat/CommandLineTool/swiftformat\" \\\n\"${SRCROOT}/Core\"\n\n\"${PODS_ROOT}/SwiftFormat/CommandLineTool/swiftformat\" \\\n\"${SRCROOT}/UI\"\n";
-		};
-		ADC1658E23F7C0BF00B98191 /* SwiftLint */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = SwiftLint;
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "\"${PODS_ROOT}/SwiftLint/swiftlint\" \"autocorrect\"\n";
-		};
-		FA9D72931D4889EAAEF931E9 /* [CP] Check Pods Manifest.lock */ = {
-			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
-				"${PODS_ROOT}/Manifest.lock",
-			);
-			name = "[CP] Check Pods Manifest.lock";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-				"$(DERIVED_FILE_DIR)/Pods-FreeTimePickerTests-checkManifestLockResult.txt",
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
-			showEnvVarsInLog = 0;
-		};
-/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		AD034AEC23EBE8ED00415E9A /* Sources */ = {
@@ -1669,7 +1503,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -1725,7 +1559,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -1748,10 +1582,14 @@
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = FreeTimePicker/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = me.fromkk.FreeTimePicker;
 				PRODUCT_NAME = Pity;
@@ -1775,10 +1613,14 @@
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = FreeTimePicker/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-ObjC",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = me.fromkk.FreeTimePicker;
 				PRODUCT_NAME = Pity;
@@ -1791,14 +1633,13 @@
 		};
 		AD034B1E23EBE8EE00415E9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = E191C25D9467BC1A22EBBB8E /* Pods-FreeTimePickerTests.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				INFOPLIST_FILE = FreeTimePickerTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1814,14 +1655,13 @@
 		};
 		AD034B1F23EBE8EE00415E9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = C585CC9C31F635894A37B6F8 /* Pods-FreeTimePickerTests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				INFOPLIST_FILE = FreeTimePickerTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1837,7 +1677,6 @@
 		};
 		AD034B2123EBE8EE00415E9A /* Debug */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = D72B53753BE543FABC3A830D /* Pods-FreeTimePicker-FreeTimePickerUITests.debug.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
@@ -1858,7 +1697,6 @@
 		};
 		AD034B2223EBE8EE00415E9A /* Release */ = {
 			isa = XCBuildConfiguration;
-			baseConfigurationReference = 25E87D2799D8AE1881C393FF /* Pods-FreeTimePicker-FreeTimePickerUITests.release.xcconfig */;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
@@ -1889,7 +1727,7 @@
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = "$(SRCROOT)/FreeTimePicker/FreeTimePickerCatalyst-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1914,7 +1752,7 @@
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = "$(SRCROOT)/FreeTimePicker/FreeTimePickerCatalyst-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1940,7 +1778,7 @@
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				INFOPLIST_FILE = UI/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1970,7 +1808,7 @@
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				INFOPLIST_FILE = UI/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1998,7 +1836,7 @@
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				INFOPLIST_FILE = Core/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2026,7 +1864,7 @@
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				INFOPLIST_FILE = Core/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2049,7 +1887,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				INFOPLIST_FILE = CoreTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2070,7 +1908,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				INFOPLIST_FILE = CoreTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.2;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2092,7 +1930,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				INFOPLIST_FILE = Siri/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2116,7 +1954,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				INFOPLIST_FILE = Siri/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2139,7 +1977,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				INFOPLIST_FILE = Today/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2161,7 +1999,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				INFOPLIST_FILE = Today/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 13.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -2270,6 +2108,38 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		4E5E2C7D04DC9EC8265B262F /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.13.0;
+			};
+		};
+		B8901FE7E6DA276A2D76B04F /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.3.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		334FF5A261853D8192C15E3C /* FirebaseAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = B8901FE7E6DA276A2D76B04F /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalytics;
+		};
+		52613818D1131CD9B11855D3 /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 4E5E2C7D04DC9EC8265B262F /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = AD034AE823EBE8ED00415E9A /* Project object */;
 }
