@@ -6,5 +6,6 @@
   Copyright © 2020 fromKK. All rights reserved.
 */
 
+"NSCalendarsFullAccessUsageDescription" = "空き時間を探すためにカレンダーにアクセスします。";
 "NSCalendarsUsageDescription" = "空き時間を探すためにカレンダーにアクセスします。";
 "CFBundleDisplayName" = "Pity";

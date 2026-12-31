@@ -18,15 +18,13 @@ class TimePickerUITests: XCTestCase {
     }
 
     private func handleCalendarPermission() {
-        let calendarPermissionMonitor = addUIInterruptionMonitor(withDescription: "Calendar access") { (alert) -> Bool in
-            if alert.buttons["OK"].exists {
-                alert.buttons["OK"].tap()
-                return true
-            }
-            return false
+        // "OK" is used before iOS 17.
+        let titles = ["Allow Full Access", "フルアクセスを許可", "OK"]
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let allowButton = springboard.alerts.buttons.matching(NSPredicate(format: "label IN %@", titles)).firstMatch
+        if allowButton.waitForExistence(timeout: 5) {
+            allowButton.tap()
         }
-        XCUIApplication().tap()
-        removeUIInterruptionMonitor(calendarPermissionMonitor)
     }
 
     func testSearch() {
