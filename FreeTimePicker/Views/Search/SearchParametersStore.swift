@@ -9,6 +9,7 @@
 import Core
 import Foundation
 
+@MainActor
 final class SearchParametersStore {
     static var userDefaults: UserDefaults = .grouped
 

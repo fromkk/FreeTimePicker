@@ -10,7 +10,6 @@ import UIKit
 #if canImport(AppKit)
     import AppKit
 #endif
-import Combine
 import Core
 
 #if targetEnvironment(macCatalyst)
@@ -23,7 +22,7 @@ import Core
         static let search: NSTouchBarItem.Identifier = .init("search")
     }
 
-    final class SearchDateTypeTouchBar: UIResponder, ObservableObject, NSTouchBarDelegate {
+    final class SearchDateTypeTouchBar: UIResponder, NSTouchBarDelegate {
         weak var searchViewModel: SearchViewModel?
         override func makeTouchBar() -> NSTouchBar? {
             let touchBar = NSTouchBar()

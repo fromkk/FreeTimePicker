@@ -6,9 +6,9 @@
 //  Copyright © 2020 fromKK. All rights reserved.
 //
 
-import Combine
 import EventKit
 import Foundation
+import Observation
 
 public enum CalendarAccess {
     case granted
@@ -69,20 +69,24 @@ public final class CalendarPermissionRepository: CalendarPermissionRepositoryPro
     }
 #endif
 
-public final class CalendarPermissionViewModel: ObservableObject {
-    private let repository: CalendarPermissionRepositoryProtocol
+@MainActor
+@Observable
+public final class CalendarPermissionViewModel {
+    @ObservationIgnored private let repository: CalendarPermissionRepositoryProtocol
     public init(repository: CalendarPermissionRepositoryProtocol) {
         self.repository = repository
         access = repository.access
     }
 
-    @Published public private(set) var access: CalendarAccess
-    @Published public var isGranted: Bool = false
+    public private(set) var access: CalendarAccess
+    public private(set) var isGranted = false
 
     public func request() {
         repository.request { [weak self] isGranted in
-            self?.isGranted = isGranted
-            self?.access = isGranted ? .granted : .denied
+            MainActor.assumeIsolated {
+                self?.isGranted = isGranted
+                self?.access = isGranted ? .granted : .denied
+            }
         }
     }
 

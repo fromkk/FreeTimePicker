@@ -9,12 +9,10 @@
 import Core
 import Foundation
 
-final class DetailViewModel: ObservableObject {
-    var dates: [(Date, Date)]
+struct DetailViewModel {
+    let text: String
+
     init(dates: [(Date, Date)]) {
-        self.dates = dates
         text = FreeTimeConverter(dates: dates).toString()
     }
-
-    @Published var text: String = ""
 }

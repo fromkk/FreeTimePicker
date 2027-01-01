@@ -11,15 +11,28 @@ import EventKit
 import SwiftUI
 
 struct ContentView: View {
-    @ObservedObject var calendarPermissionViewModel: CalendarPermissionViewModel
-    @EnvironmentObject var searchDateTypeHandler: SearchDateTypeHandler
+    let calendarPermissionViewModel: CalendarPermissionViewModel
+    @Environment(SearchDateTypeHandler.self) private var searchDateTypeHandler
     #if targetEnvironment(macCatalyst)
-        @EnvironmentObject var searchDateTypeTouchBar: SearchDateTypeTouchBar
+        var searchDateTypeTouchBar: SearchDateTypeTouchBar?
     #endif
 
-    let searchViewModel = SearchViewModel(eventRepository: EventRepository())
+    @State private var searchViewModel = SearchViewModel(eventRepository: EventRepository())
 
     let bannerUnitID: String?
+
+    #if targetEnvironment(macCatalyst)
+        init(calendarPermissionViewModel: CalendarPermissionViewModel, searchDateTypeTouchBar: SearchDateTypeTouchBar? = nil, bannerUnitID: String?) {
+            self.calendarPermissionViewModel = calendarPermissionViewModel
+            self.searchDateTypeTouchBar = searchDateTypeTouchBar
+            self.bannerUnitID = bannerUnitID
+        }
+    #else
+        init(calendarPermissionViewModel: CalendarPermissionViewModel, bannerUnitID: String?) {
+            self.calendarPermissionViewModel = calendarPermissionViewModel
+            self.bannerUnitID = bannerUnitID
+        }
+    #endif
 
     var body: some View {
         NavigationView {
@@ -39,7 +52,7 @@ struct ContentView: View {
             self.calendarPermissionViewModel.request()
             self.searchDateTypeHandler.searchViewModel = self.searchViewModel
             #if targetEnvironment(macCatalyst)
-                self.searchDateTypeTouchBar.searchViewModel = self.searchViewModel
+                self.searchDateTypeTouchBar?.searchViewModel = self.searchViewModel
             #endif
         }
     }
@@ -58,6 +71,7 @@ struct ContentView: View {
                     bannerUnitID: "ca-app-pub-3940256099942544/2934735716"
                 )
             }
+            .environment(SearchDateTypeHandler())
         }
     }
 #endif

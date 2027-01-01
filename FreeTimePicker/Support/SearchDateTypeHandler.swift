@@ -6,35 +6,34 @@
 //  Copyright © 2020 fromKK. All rights reserved.
 //
 
-import Combine
 import Core
-import Foundation
-import Intents
+import Observation
 
-final class SearchDateTypeHandler: ObservableObject {
-    weak var searchViewModel: SearchViewModel? {
-        didSet {
-            guard let searchDateType = searchDateType else { return }
-            performSearch(searchDateType)
-        }
+/// Holds the period of a link or a shortcut until a screen opens it.
+@MainActor
+@Observable
+final class SearchDateTypeHandler {
+    /// The search of the Mac screens.
+    @ObservationIgnored weak var searchViewModel: SearchViewModel? {
+        didSet { performSearch() }
     }
 
-    @Published var searchDateType: SearchDateType?
-    private var cancellables: [AnyCancellable] = []
+    private(set) var searchDateType: SearchDateType?
 
-    init() {
-        bind()
+    func open(_ searchDateType: SearchDateType?) {
+        self.searchDateType = searchDateType
+        performSearch()
     }
 
-    private func bind() {
-        $searchDateType.sink { [weak self] searchDateType in
-            guard let searchDateType = searchDateType else { return }
-            self?.performSearch(searchDateType)
-        }.store(in: &cancellables)
+    /// Returns the period only once. Otherwise opening the same link again would not count as a change.
+    func take() -> SearchDateType? {
+        defer { searchDateType = nil }
+        return searchDateType
     }
 
-    private func performSearch(_ searchDateType: SearchDateType) {
-        searchViewModel?.searchDateType = searchDateType
-        searchViewModel?.search()
+    private func performSearch() {
+        guard let searchViewModel, let searchDateType = take() else { return }
+        searchViewModel.searchDateType = searchDateType
+        searchViewModel.search()
     }
 }

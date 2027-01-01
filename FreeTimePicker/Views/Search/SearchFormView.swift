@@ -6,11 +6,10 @@
 //  Copyright © 2020 fromKK. All rights reserved.
 //
 
-import Combine
 import SwiftUI
 
 struct CustomDates: View {
-    @ObservedObject var viewModel: SearchViewModel
+    @Bindable var viewModel: SearchViewModel
     @State var beginStartDate: Bool = false
     @State var endStartDate: Bool = false
     @State var beginEndDate: Bool = false
@@ -66,7 +65,7 @@ struct CustomDates: View {
 #endif
 
 struct ToggleViews: View {
-    @ObservedObject var viewModel: SearchViewModel
+    @Bindable var viewModel: SearchViewModel
     @State var beginTransitDate: Bool = false
     @State var endTransitDate: Bool = false
 
@@ -104,7 +103,7 @@ struct ToggleViews: View {
 #endif
 
 struct SearchFormView: View {
-    @ObservedObject var viewModel: SearchViewModel
+    @Bindable var viewModel: SearchViewModel
     @State var beginFreeTime: Bool = false
     @State var endFreeTime: Bool = false
     @State var beginFromTime: Bool = false

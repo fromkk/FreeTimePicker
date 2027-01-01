@@ -95,6 +95,19 @@ class TimePickerUITests: XCTestCase {
         takeScreenShot("custom")
     }
 
+    func testSameLinkCanBeOpenedAgain() {
+        XCTAssertTrue(list.conditionsButton.waitForExistence(timeout: 10))
+        let tomorrow = URL(string: "pity://search_date_type/2")!
+        for _ in 0 ..< 2 {
+            XCTAssertEqual(list.datePickers.count, 0)
+            application.open(tomorrow)
+            XCTAssertTrue(list.datePickers.firstMatch.waitForExistence(timeout: 10))
+            XCTAssertTrue(list.periods.element(boundBy: 4).isSelected)
+            list.tapNextWeek()
+            XCTAssertTrue(list.datePickers.firstMatch.waitForNonExistence(timeout: 5))
+        }
+    }
+
     /// The bar with the text to send must not cover the end of the list, whatever its height is.
     func testLastRowCanBeTappedAboveTheBar() {
         XCTAssertTrue(list.conditionsButton.waitForExistence(timeout: 10))

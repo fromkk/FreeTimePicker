@@ -11,15 +11,15 @@ import SwiftUI
 import UI
 
 struct RootView: View {
-    @ObservedObject var calendarPermissionViewModel: CalendarPermissionViewModel
-    @EnvironmentObject private var searchDateTypeHandler: SearchDateTypeHandler
+    let calendarPermissionViewModel: CalendarPermissionViewModel
+    @Environment(SearchDateTypeHandler.self) private var searchDateTypeHandler
     @State private var model = FreeTimeListModel()
 
     var body: some View {
         content
             .tint(Color(uiColor: Colors.accent))
-            .onReceive(searchDateTypeHandler.$searchDateType) { searchDateType in
-                guard let searchDateType else { return }
+            .onChange(of: searchDateTypeHandler.searchDateType, initial: true) {
+                guard let searchDateType = searchDateTypeHandler.take() else { return }
                 model.open(searchDateType)
             }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in

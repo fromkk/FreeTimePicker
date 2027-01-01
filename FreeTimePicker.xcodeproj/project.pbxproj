@@ -11,6 +11,7 @@
 		1B12F1DDF79E3E5A7247CE33 /* FreeDayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 495BE96CDD57931E294646A2 /* FreeDayTests.swift */; };
 		28C53BFAAB2EAE6F0DF9A17D /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 52613818D1131CD9B11855D3 /* GoogleMobileAds */; };
 		3B2EADABAA5BC3916C05D7DF /* FreeTimeListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 713976332367390EF4A964C6 /* FreeTimeListView.swift */; };
+		4F03DFAE5E3868B573EBE493 /* SearchViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2668620CA0C583DE6CFC3BED /* SearchViewModelTests.swift */; };
 		5B5AAF0F854A2326832E8F0D /* SearchConditions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EF29439AB520C00C2B6D1E4 /* SearchConditions.swift */; };
 		6177A0A161313DE560062697 /* CustomPeriod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A32865CF1983C73E6ED0315 /* CustomPeriod.swift */; };
 		744E7960A6D33FDA4B05489C /* FreeTimeListPageObjects.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F7BFD40F798452E135AB5FE /* FreeTimeListPageObjects.swift */; };
@@ -290,6 +291,7 @@
 /* Begin PBXFileReference section */
 		0715EB4B545E4457E1DBEF01 /* FreeTimeListModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FreeTimeListModel.swift; sourceTree = "<group>"; };
 		0A32865CF1983C73E6ED0315 /* CustomPeriod.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CustomPeriod.swift; sourceTree = "<group>"; };
+		2668620CA0C583DE6CFC3BED /* SearchViewModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SearchViewModelTests.swift; sourceTree = "<group>"; };
 		2DE4974CCF4D0C2267D38A87 /* MessageView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MessageView.swift; sourceTree = "<group>"; };
 		2F7BFD40F798452E135AB5FE /* FreeTimeListPageObjects.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FreeTimeListPageObjects.swift; sourceTree = "<group>"; };
 		300D1996D12F7E13F5366A1F /* SearchConditionsStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SearchConditionsStoreTests.swift; sourceTree = "<group>"; };
@@ -710,6 +712,7 @@
 				AD33A54A23F6A941003DEE2C /* ToolbarTests.swift */,
 				AD33A54C23F6AA30003DEE2C /* SearchDateTests.swift */,
 				AD33A55123F6ABF0003DEE2C /* DatePickerTests.swift */,
+				2668620CA0C583DE6CFC3BED /* SearchViewModelTests.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -1308,6 +1311,7 @@
 				AD33A54B23F6A941003DEE2C /* ToolbarTests.swift in Sources */,
 				AD33A54D23F6AA30003DEE2C /* SearchDateTests.swift in Sources */,
 				AD33A55423F6AC8A003DEE2C /* DatePickerDelegateSpy.swift in Sources */,
+				4F03DFAE5E3868B573EBE493 /* SearchViewModelTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
