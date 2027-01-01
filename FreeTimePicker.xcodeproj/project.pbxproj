@@ -19,6 +19,7 @@
 		6177A0A161313DE560062697 /* CustomPeriod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A32865CF1983C73E6ED0315 /* CustomPeriod.swift */; };
 		6D9D8DE96B99E7142F362D97 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = ADF2CDF623F9218800A41DD4 /* InfoPlist.strings */; };
 		744E7960A6D33FDA4B05489C /* FreeTimeListPageObjects.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F7BFD40F798452E135AB5FE /* FreeTimeListPageObjects.swift */; };
+		79D47BDB45813FFB54EFA178 /* FreeTimeListModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F85E1B86237EAB27D4FA8324 /* FreeTimeListModelTests.swift */; };
 		7B44BAE73E04A7869D62C4FD /* FreeTimeFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38DDAF200C3C3472C1C6CF2C /* FreeTimeFormatter.swift */; };
 		8519FF23E112F895839D863E /* Core.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ADBE60ED23F53C8F009A7FE5 /* Core.framework */; };
 		8659731FD8CC7676DA495747 /* SearchConditionsStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300D1996D12F7E13F5366A1F /* SearchConditionsStoreTests.swift */; };
@@ -415,6 +416,7 @@
 		D4D1592FD8A4CB539D51A733 /* FreeTimeWidgetView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FreeTimeWidgetView.swift; sourceTree = "<group>"; };
 		E7CD4F88BE3CF8AAE5BE483A /* DayBar.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DayBar.swift; sourceTree = "<group>"; };
 		F0B6A78810C1C97E3CC28CAF /* CustomPeriodTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CustomPeriodTests.swift; sourceTree = "<group>"; };
+		F85E1B86237EAB27D4FA8324 /* FreeTimeListModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FreeTimeListModelTests.swift; sourceTree = "<group>"; };
 		F8B0CA6DB16F368832A7F742 /* ConditionsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ConditionsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -730,6 +732,7 @@
 		AD33A54923F6A92E003DEE2C /* Views */ = {
 			isa = PBXGroup;
 			children = (
+				F85E1B86237EAB27D4FA8324 /* FreeTimeListModelTests.swift */,
 				AD33A54E23F6AA40003DEE2C /* Mocks */,
 				AD33A54A23F6A941003DEE2C /* ToolbarTests.swift */,
 				AD33A54C23F6AA30003DEE2C /* SearchDateTests.swift */,
@@ -1335,6 +1338,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				79D47BDB45813FFB54EFA178 /* FreeTimeListModelTests.swift in Sources */,
 				AD33A55223F6ABF0003DEE2C /* DatePickerTests.swift in Sources */,
 				AD034B0B23EBE8EE00415E9A /* TimePickerTests.swift in Sources */,
 				AD33A55023F6AA50003DEE2C /* SearchDateDelegateSpy.swift in Sources */,

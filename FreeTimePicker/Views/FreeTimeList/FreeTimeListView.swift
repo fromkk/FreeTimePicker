@@ -60,7 +60,7 @@ struct FreeTimeListView: View {
             // Must be inside the navigation stack. The list does not scroll clear of a bar outside of it.
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if showsMessageBar {
-                    MessageBar(message: model.message)
+                    MessageBar(message: model.message, preview: model.messagePreview)
                 }
             }
             .navigationTitle(Text(title))

@@ -86,6 +86,8 @@
 
 "No times selected" = "選択中の空きはありません";
 
+"and %lld more" = "ほか %lld 件";
+
 "Text to send" = "送る文面";
 
 "Copy" = "コピー";

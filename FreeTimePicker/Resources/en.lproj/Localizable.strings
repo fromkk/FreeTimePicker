@@ -86,6 +86,8 @@
 
 "No times selected" = "No times selected";
 
+"and %lld more" = "and %lld more";
+
 "Text to send" = "Text to send";
 
 "Copy" = "Copy";
