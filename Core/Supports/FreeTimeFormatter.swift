@@ -13,7 +13,8 @@ public final class FreeTimeFormatter {
     private let dayFormatter = DateFormatter()
     private let timeFormatter = DateFormatter()
     private let durationFormatter = DateComponentsFormatter()
-    private let separator: String
+    /// Goes between the start and the end of a free time.
+    public let separator: String
 
     public init(locale: Locale = .current, separator: String = NSLocalizedString(" - ", comment: " - ")) {
         self.separator = separator
@@ -34,8 +35,21 @@ public final class FreeTimeFormatter {
         dayFormatter.string(from: date)
     }
 
+    /// The day, or its name when it is today or tomorrow.
+    public func relativeDay(_ date: Date, now: Date = Date()) -> String {
+        switch Calendar.current.dateComponents([.day], from: now.startOfDay(), to: date.startOfDay()).day {
+        case 0: SearchDateType.today.title
+        case 1: SearchDateType.tomorrow.title
+        default: day(date)
+        }
+    }
+
+    public func time(_ date: Date) -> String {
+        timeFormatter.string(from: date)
+    }
+
     public func times(from start: Date, to end: Date) -> String {
-        timeFormatter.string(from: start) + separator + timeFormatter.string(from: end)
+        time(start) + separator + time(end)
     }
 
     public func duration(_ duration: TimeInterval) -> String {

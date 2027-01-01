@@ -57,6 +57,14 @@ public enum SearchDateType: Int, CaseIterable, Identifiable, Equatable {
         return NSLocalizedString(key, comment: key)
     }
 
+    /// The shortest week or month that contains the date.
+    public static func period(containing date: Date, now: Date = Date()) -> SearchDateType? {
+        [.thisWeek, .nextWeek, .thisMonth, .nextMonth].first { period in
+            guard let (startDate, endDate) = period.dates(with: now) else { return false }
+            return startDate <= date && date <= endDate
+        }
+    }
+
     public typealias Dates = (startDate: Date, endDate: Date)
 
     public func dates(with date: Date = Date(), calendar: Calendar = .init(identifier: .gregorian), timeZone: TimeZone = .current, locale: Locale = .current) -> Dates? {

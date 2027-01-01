@@ -9,6 +9,7 @@
 import Core
 import SwiftUI
 import UI
+import WidgetKit
 
 struct RootView: View {
     let calendarPermissionViewModel: CalendarPermissionViewModel
@@ -25,6 +26,10 @@ struct RootView: View {
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
                 calendarPermissionViewModel.refresh()
                 model.reload()
+            }
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.didEnterBackgroundNotification)) { _ in
+                // The conditions, the access or the calendar can have changed while the app was open.
+                WidgetCenter.shared.reloadAllTimelines()
             }
             .onChange(of: calendarPermissionViewModel.access) {
                 model.reload()

@@ -14,15 +14,21 @@ import UI
 struct DayBar: View {
     let day: FreeDay
     let selection: Set<DateInterval>
+    var colors: DayBarColors = .standard
 
     var body: some View {
         Canvas { context, size in
-            context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(Color(uiColor: Colors.busy)))
+            context.fill(Path(CGRect(origin: .zero, size: size)), with: .color(colors.busy))
             for freeTime in day.freeTimes {
                 let start = day.range.start.distance(to: freeTime.start) / day.range.duration * size.width
                 let width = freeTime.duration / day.range.duration * size.width
-                let color = selection.contains(freeTime) ? Colors.accent : Colors.free
-                context.fill(Path(CGRect(x: start, y: 0, width: width, height: size.height)), with: .color(Color(uiColor: color)))
+                let color = selection.contains(freeTime) ? colors.selected : colors.free
+                let path = Path(CGRect(x: start, y: 0, width: width, height: size.height))
+                // Cut the gap out first, as the colors can be translucent.
+                context.blendMode = .clear
+                context.fill(path, with: .color(.black))
+                context.blendMode = .normal
+                context.fill(path, with: .color(color))
             }
         }
         .frame(height: 14)
@@ -30,4 +36,14 @@ struct DayBar: View {
         .flipsForRightToLeftLayoutDirection(true)
         .accessibilityHidden(true)
     }
+}
+
+struct DayBarColors {
+    let busy: Color
+    let free: Color
+    let selected: Color
+
+    static let standard = DayBarColors(busy: Color(uiColor: Colors.busy), free: Color(uiColor: Colors.free), selected: Color(uiColor: Colors.accent))
+    /// Differs only in opacity.
+    static let monochrome = DayBarColors(busy: .primary.opacity(0.4), free: .primary.opacity(0.1), selected: .primary)
 }
