@@ -6,16 +6,11 @@
 //  Copyright © 2020 fromKK. All rights reserved.
 //
 
-import Combine
 import Core
 import SwiftUI
 
 struct SearchView: View {
-    @ObservedObject var viewModel: SearchViewModel
-
-    init(viewModel: SearchViewModel) {
-        self.viewModel = viewModel
-    }
+    @Bindable var viewModel: SearchViewModel
 
     var body: some View {
         ScrollView(.vertical, showsIndicators: true) {

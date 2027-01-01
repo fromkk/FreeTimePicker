@@ -7,7 +7,22 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		132593B12B9BD11ED5C187C2 /* JapaneseHolidaysTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 35E09DEFC8E73428EFA1C5FB /* JapaneseHolidaysTests.swift */; };
+		1B12F1DDF79E3E5A7247CE33 /* FreeDayTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 495BE96CDD57931E294646A2 /* FreeDayTests.swift */; };
 		28C53BFAAB2EAE6F0DF9A17D /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = 52613818D1131CD9B11855D3 /* GoogleMobileAds */; };
+		3B2EADABAA5BC3916C05D7DF /* FreeTimeListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 713976332367390EF4A964C6 /* FreeTimeListView.swift */; };
+		4F03DFAE5E3868B573EBE493 /* SearchViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2668620CA0C583DE6CFC3BED /* SearchViewModelTests.swift */; };
+		5B5AAF0F854A2326832E8F0D /* SearchConditions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EF29439AB520C00C2B6D1E4 /* SearchConditions.swift */; };
+		6177A0A161313DE560062697 /* CustomPeriod.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A32865CF1983C73E6ED0315 /* CustomPeriod.swift */; };
+		744E7960A6D33FDA4B05489C /* FreeTimeListPageObjects.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2F7BFD40F798452E135AB5FE /* FreeTimeListPageObjects.swift */; };
+		7B44BAE73E04A7869D62C4FD /* FreeTimeFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38DDAF200C3C3472C1C6CF2C /* FreeTimeFormatter.swift */; };
+		8659731FD8CC7676DA495747 /* SearchConditionsStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 300D1996D12F7E13F5366A1F /* SearchConditionsStoreTests.swift */; };
+		8A00EACF9F8B4A0F9ED6FD2B /* EventCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7D323644E97E22107ED72E2C /* EventCalendar.swift */; };
+		8C418084E8D97589D5DCC5A9 /* CustomPeriodTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F0B6A78810C1C97E3CC28CAF /* CustomPeriodTests.swift */; };
+		8C85A4E8C4A1147C92DE518F /* FreeDay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98F0196BF556B628F150941B /* FreeDay.swift */; };
+		91DF156FEC8C6ED54D22F7D6 /* JapaneseHolidays.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C5E2B400521EC75532832B5 /* JapaneseHolidays.swift */; };
+		983BAB2C3C1AD421C441C6AF /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59A1D955B53D5BBA87F8932F /* OnboardingView.swift */; };
+		A671DBA0F643188F7950A000 /* FreeTimeListModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0715EB4B545E4457E1DBEF01 /* FreeTimeListModel.swift */; };
 		AD001B5B240C70DD0099991C /* MenuProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD001B5A240C70DD0099991C /* MenuProvider.swift */; };
 		AD034AF423EBE8ED00415E9A /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD034AF323EBE8ED00415E9A /* AppDelegate.swift */; };
 		AD034AF623EBE8ED00415E9A /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD034AF523EBE8ED00415E9A /* SceneDelegate.swift */; };
@@ -105,10 +120,8 @@
 		ADF2CDF423F9218800A41DD4 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = ADF2CDF623F9218800A41DD4 /* InfoPlist.strings */; };
 		ADFB40C9240127BA00F4C40A /* SearchFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADFB40C8240127BA00F4C40A /* SearchFormView.swift */; };
 		ADFB40CA240127BA00F4C40A /* SearchFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADFB40C8240127BA00F4C40A /* SearchFormView.swift */; };
-		ADFF21F7240A557400DDCCC8 /* SearchViewPageObjects.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADFF21F6240A557400DDCCC8 /* SearchViewPageObjects.swift */; };
 		ADFF21FA240A558900DDCCC8 /* PageObjectRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADFF21F9240A558900DDCCC8 /* PageObjectRepresentable.swift */; };
 		ADFF21FF240A614A00DDCCC8 /* XCTestCase+extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADFF21FE240A614A00DDCCC8 /* XCTestCase+extensions.swift */; };
-		ADFF2201240A62A700DDCCC8 /* DetailViewPageObjects.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADFF2200240A62A700DDCCC8 /* DetailViewPageObjects.swift */; };
 		ADFF51DC2403709A00768C36 /* EventRepositorySpy.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADFF51DB2403709A00768C36 /* EventRepositorySpy.swift */; };
 		ADFF51DD2403709A00768C36 /* EventRepositorySpy.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADFF51DB2403709A00768C36 /* EventRepositorySpy.swift */; };
 		ADFF51E72403B37E00768C36 /* SearchDateTypeTouchBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADFF51E62403B37E00768C36 /* SearchDateTypeTouchBar.swift */; };
@@ -122,7 +135,13 @@
 		ADFF52042403C56F00768C36 /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = AD034B3023EBF4C000415E9A /* Localizable.strings */; };
 		ADFF52062403C8B100768C36 /* URLHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADFF52052403C8B100768C36 /* URLHandler.swift */; };
 		ADFF52072403C8B100768C36 /* URLHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADFF52052403C8B100768C36 /* URLHandler.swift */; };
+		AF952725981337B9C1EE6F81 /* CalendarsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B52B37726BC2B985FEACBF5D /* CalendarsView.swift */; };
 		BDEB6E7C00B8BBEC506D29DB /* FirebaseAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 334FF5A261853D8192C15E3C /* FirebaseAnalytics */; };
+		C6D69F9D53DE85BDAE5C013E /* RootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C6FB50321C263FF614EBD7BA /* RootView.swift */; };
+		CD6FCC313088DE533A2D367A /* MessageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2DE4974CCF4D0C2267D38A87 /* MessageView.swift */; };
+		F0D5765C950F3926295C5B6B /* FreeTimeFormatterTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C92E9D4F4284998071A05B8C /* FreeTimeFormatterTests.swift */; };
+		F357AF75D2BDE906898F8007 /* ConditionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8B0CA6DB16F368832A7F742 /* ConditionsView.swift */; };
+		FB7ED567CE329793DA4DB81F /* DayBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = E7CD4F88BE3CF8AAE5BE483A /* DayBar.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -270,6 +289,21 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		0715EB4B545E4457E1DBEF01 /* FreeTimeListModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FreeTimeListModel.swift; sourceTree = "<group>"; };
+		0A32865CF1983C73E6ED0315 /* CustomPeriod.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CustomPeriod.swift; sourceTree = "<group>"; };
+		2668620CA0C583DE6CFC3BED /* SearchViewModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SearchViewModelTests.swift; sourceTree = "<group>"; };
+		2DE4974CCF4D0C2267D38A87 /* MessageView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MessageView.swift; sourceTree = "<group>"; };
+		2F7BFD40F798452E135AB5FE /* FreeTimeListPageObjects.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FreeTimeListPageObjects.swift; sourceTree = "<group>"; };
+		300D1996D12F7E13F5366A1F /* SearchConditionsStoreTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SearchConditionsStoreTests.swift; sourceTree = "<group>"; };
+		35E09DEFC8E73428EFA1C5FB /* JapaneseHolidaysTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JapaneseHolidaysTests.swift; sourceTree = "<group>"; };
+		38DDAF200C3C3472C1C6CF2C /* FreeTimeFormatter.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FreeTimeFormatter.swift; sourceTree = "<group>"; };
+		495BE96CDD57931E294646A2 /* FreeDayTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FreeDayTests.swift; sourceTree = "<group>"; };
+		4EF29439AB520C00C2B6D1E4 /* SearchConditions.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SearchConditions.swift; sourceTree = "<group>"; };
+		59A1D955B53D5BBA87F8932F /* OnboardingView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		6C5E2B400521EC75532832B5 /* JapaneseHolidays.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = JapaneseHolidays.swift; sourceTree = "<group>"; };
+		713976332367390EF4A964C6 /* FreeTimeListView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FreeTimeListView.swift; sourceTree = "<group>"; };
+		7D323644E97E22107ED72E2C /* EventCalendar.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = EventCalendar.swift; sourceTree = "<group>"; };
+		98F0196BF556B628F150941B /* FreeDay.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FreeDay.swift; sourceTree = "<group>"; };
 		AD001B5A240C70DD0099991C /* MenuProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuProvider.swift; sourceTree = "<group>"; };
 		AD034AF023EBE8ED00415E9A /* Pity.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Pity.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AD034AF323EBE8ED00415E9A /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
@@ -354,10 +388,8 @@
 		ADF2CDF523F9218800A41DD4 /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		ADF2CDF723F9218B00A41DD4 /* ja */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = ja; path = ja.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		ADFB40C8240127BA00F4C40A /* SearchFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchFormView.swift; sourceTree = "<group>"; };
-		ADFF21F6240A557400DDCCC8 /* SearchViewPageObjects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewPageObjects.swift; sourceTree = "<group>"; };
 		ADFF21F9240A558900DDCCC8 /* PageObjectRepresentable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageObjectRepresentable.swift; sourceTree = "<group>"; };
 		ADFF21FE240A614A00DDCCC8 /* XCTestCase+extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "XCTestCase+extensions.swift"; sourceTree = "<group>"; };
-		ADFF2200240A62A700DDCCC8 /* DetailViewPageObjects.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailViewPageObjects.swift; sourceTree = "<group>"; };
 		ADFF2202240A731B00DDCCC8 /* FreeTimePickerUITest.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; name = FreeTimePickerUITest.xctestplan; path = FreeTimePickerUITests/FreeTimePickerUITest.xctestplan; sourceTree = SOURCE_ROOT; };
 		ADFF51DB2403709A00768C36 /* EventRepositorySpy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventRepositorySpy.swift; sourceTree = "<group>"; };
 		ADFF51E62403B37E00768C36 /* SearchDateTypeTouchBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchDateTypeTouchBar.swift; sourceTree = "<group>"; };
@@ -368,6 +400,12 @@
 		ADFF51F52403BE9B00768C36 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		ADFF52022403C0AB00768C36 /* DateTypeButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DateTypeButton.swift; sourceTree = "<group>"; };
 		ADFF52052403C8B100768C36 /* URLHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = URLHandler.swift; sourceTree = "<group>"; };
+		B52B37726BC2B985FEACBF5D /* CalendarsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CalendarsView.swift; sourceTree = "<group>"; };
+		C6FB50321C263FF614EBD7BA /* RootView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = RootView.swift; sourceTree = "<group>"; };
+		C92E9D4F4284998071A05B8C /* FreeTimeFormatterTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FreeTimeFormatterTests.swift; sourceTree = "<group>"; };
+		E7CD4F88BE3CF8AAE5BE483A /* DayBar.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = DayBar.swift; sourceTree = "<group>"; };
+		F0B6A78810C1C97E3CC28CAF /* CustomPeriodTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = CustomPeriodTests.swift; sourceTree = "<group>"; };
+		F8B0CA6DB16F368832A7F742 /* ConditionsView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ConditionsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -448,6 +486,28 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		36134331F8BD084A30A8C841 /* FreeTimeList */ = {
+			isa = PBXGroup;
+			children = (
+				C6FB50321C263FF614EBD7BA /* RootView.swift */,
+				0715EB4B545E4457E1DBEF01 /* FreeTimeListModel.swift */,
+				713976332367390EF4A964C6 /* FreeTimeListView.swift */,
+				E7CD4F88BE3CF8AAE5BE483A /* DayBar.swift */,
+				2DE4974CCF4D0C2267D38A87 /* MessageView.swift */,
+			);
+			name = FreeTimeList;
+			path = FreeTimeList;
+			sourceTree = "<group>";
+		};
+		815D494E9A3ED8D487AE1035 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				59A1D955B53D5BBA87F8932F /* OnboardingView.swift */,
+			);
+			name = Onboarding;
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
 		AD034AE723EBE8ED00415E9A = {
 			isa = PBXGroup;
 			children = (
@@ -544,6 +604,9 @@
 				ADB3C5DE23EF99710008ED01 /* DatePicker */,
 				AD70587823F3E47200C88099 /* Detail */,
 				AD5FA12323F8D4DF002AE074 /* AdBanner */,
+				36134331F8BD084A30A8C841 /* FreeTimeList */,
+				BD97D640AF0CA8BBB5BD70A8 /* Conditions */,
+				815D494E9A3ED8D487AE1035 /* Onboarding */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -604,6 +667,7 @@
 			children = (
 				AD1332EC23F29D9500755C9D /* EventEntity.swift */,
 				AD1332EF23F29E5100755C9D /* EventRepository.swift */,
+				7D323644E97E22107ED72E2C /* EventCalendar.swift */,
 			);
 			path = Event;
 			sourceTree = "<group>";
@@ -633,6 +697,10 @@
 				AD70587D23F3F68000C88099 /* FreeTimeFinder.swift */,
 				ADD520B323F552A600715473 /* FreeTimeConverter.swift */,
 				AD33A45823F63704003DEE2C /* UserDefaultsWrapper.swift */,
+				98F0196BF556B628F150941B /* FreeDay.swift */,
+				38DDAF200C3C3472C1C6CF2C /* FreeTimeFormatter.swift */,
+				6C5E2B400521EC75532832B5 /* JapaneseHolidays.swift */,
+				4EF29439AB520C00C2B6D1E4 /* SearchConditions.swift */,
 			);
 			path = Supports;
 			sourceTree = "<group>";
@@ -644,6 +712,7 @@
 				AD33A54A23F6A941003DEE2C /* ToolbarTests.swift */,
 				AD33A54C23F6AA30003DEE2C /* SearchDateTests.swift */,
 				AD33A55123F6ABF0003DEE2C /* DatePickerTests.swift */,
+				2668620CA0C583DE6CFC3BED /* SearchViewModelTests.swift */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -750,6 +819,11 @@
 				AD5FFCAE23F6C764006D1F0D /* FreeTimeFinderTests.swift */,
 				AD5FFCB023F6C772006D1F0D /* FreeTimeConverterTests.swift */,
 				AD5FFCB223F6C78A006D1F0D /* DateTests.swift */,
+				35E09DEFC8E73428EFA1C5FB /* JapaneseHolidaysTests.swift */,
+				300D1996D12F7E13F5366A1F /* SearchConditionsStoreTests.swift */,
+				495BE96CDD57931E294646A2 /* FreeDayTests.swift */,
+				C92E9D4F4284998071A05B8C /* FreeTimeFormatterTests.swift */,
+				F0B6A78810C1C97E3CC28CAF /* CustomPeriodTests.swift */,
 			);
 			path = CoreTests;
 			sourceTree = "<group>";
@@ -780,6 +854,7 @@
 				AD90749823F42ABF00E07C31 /* Intents.intentdefinition */,
 				AD9074A223F42E9A00E07C31 /* SearchDateType.swift */,
 				AD9074A423F42EB100E07C31 /* SearchDateType+Intents.swift */,
+				0A32865CF1983C73E6ED0315 /* CustomPeriod.swift */,
 			);
 			path = DateType;
 			sourceTree = "<group>";
@@ -787,8 +862,7 @@
 		ADFF21F5240A54E800DDCCC8 /* PageObjects */ = {
 			isa = PBXGroup;
 			children = (
-				ADFF21F6240A557400DDCCC8 /* SearchViewPageObjects.swift */,
-				ADFF2200240A62A700DDCCC8 /* DetailViewPageObjects.swift */,
+				2F7BFD40F798452E135AB5FE /* FreeTimeListPageObjects.swift */,
 			);
 			path = PageObjects;
 			sourceTree = "<group>";
@@ -826,6 +900,16 @@
 				ADFF51F52403BE9B00768C36 /* Info.plist */,
 			);
 			path = Today;
+			sourceTree = "<group>";
+		};
+		BD97D640AF0CA8BBB5BD70A8 /* Conditions */ = {
+			isa = PBXGroup;
+			children = (
+				F8B0CA6DB16F368832A7F742 /* ConditionsView.swift */,
+				B52B37726BC2B985FEACBF5D /* CalendarsView.swift */,
+			);
+			name = Conditions;
+			path = Conditions;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -1206,6 +1290,14 @@
 				AD034AF823EBE8ED00415E9A /* ContentView.swift in Sources */,
 				AD9F00E723F58E2800D69640 /* Intents.intentdefinition in Sources */,
 				AD70587C23F3E66500C88099 /* DetailViewModel.swift in Sources */,
+				C6D69F9D53DE85BDAE5C013E /* RootView.swift in Sources */,
+				A671DBA0F643188F7950A000 /* FreeTimeListModel.swift in Sources */,
+				3B2EADABAA5BC3916C05D7DF /* FreeTimeListView.swift in Sources */,
+				FB7ED567CE329793DA4DB81F /* DayBar.swift in Sources */,
+				CD6FCC313088DE533A2D367A /* MessageView.swift in Sources */,
+				F357AF75D2BDE906898F8007 /* ConditionsView.swift in Sources */,
+				983BAB2C3C1AD421C441C6AF /* OnboardingView.swift in Sources */,
+				AF952725981337B9C1EE6F81 /* CalendarsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1219,6 +1311,7 @@
 				AD33A54B23F6A941003DEE2C /* ToolbarTests.swift in Sources */,
 				AD33A54D23F6AA30003DEE2C /* SearchDateTests.swift in Sources */,
 				AD33A55423F6AC8A003DEE2C /* DatePickerDelegateSpy.swift in Sources */,
+				4F03DFAE5E3868B573EBE493 /* SearchViewModelTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1227,10 +1320,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				ADFF21FF240A614A00DDCCC8 /* XCTestCase+extensions.swift in Sources */,
-				ADFF21F7240A557400DDCCC8 /* SearchViewPageObjects.swift in Sources */,
-				ADFF2201240A62A700DDCCC8 /* DetailViewPageObjects.swift in Sources */,
 				AD034B1623EBE8EE00415E9A /* TimePickerUITests.swift in Sources */,
 				ADFF21FA240A558900DDCCC8 /* PageObjectRepresentable.swift in Sources */,
+				744E7960A6D33FDA4B05489C /* FreeTimeListPageObjects.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1289,6 +1381,12 @@
 				ADBE610B23F53CD0009A7FE5 /* EventRepository.swift in Sources */,
 				AD33A45923F63704003DEE2C /* UserDefaultsWrapper.swift in Sources */,
 				ADBE610A23F53CB2009A7FE5 /* EventEntity.swift in Sources */,
+				8C85A4E8C4A1147C92DE518F /* FreeDay.swift in Sources */,
+				7B44BAE73E04A7869D62C4FD /* FreeTimeFormatter.swift in Sources */,
+				91DF156FEC8C6ED54D22F7D6 /* JapaneseHolidays.swift in Sources */,
+				5B5AAF0F854A2326832E8F0D /* SearchConditions.swift in Sources */,
+				6177A0A161313DE560062697 /* CustomPeriod.swift in Sources */,
+				8A00EACF9F8B4A0F9ED6FD2B /* EventCalendar.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1301,6 +1399,11 @@
 				AD5FFCB123F6C772006D1F0D /* FreeTimeConverterTests.swift in Sources */,
 				AD5FFCB323F6C78A006D1F0D /* DateTests.swift in Sources */,
 				AD3CC64323F768F4006B6569 /* DateCreator.swift in Sources */,
+				132593B12B9BD11ED5C187C2 /* JapaneseHolidaysTests.swift in Sources */,
+				8659731FD8CC7676DA495747 /* SearchConditionsStoreTests.swift in Sources */,
+				1B12F1DDF79E3E5A7247CE33 /* FreeDayTests.swift in Sources */,
+				F0D5765C950F3926295C5B6B /* FreeTimeFormatterTests.swift in Sources */,
+				8C418084E8D97589D5DCC5A9 /* CustomPeriodTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -1503,7 +1606,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -1559,7 +1662,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
@@ -1582,7 +1685,7 @@
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = FreeTimePicker/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1613,7 +1716,7 @@
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = FreeTimePicker/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1639,7 +1742,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				INFOPLIST_FILE = FreeTimePickerTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1661,7 +1764,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				INFOPLIST_FILE = FreeTimePickerTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1727,7 +1830,7 @@
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = "$(SRCROOT)/FreeTimePicker/FreeTimePickerCatalyst-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1752,7 +1855,7 @@
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				ENABLE_PREVIEWS = YES;
 				INFOPLIST_FILE = "$(SRCROOT)/FreeTimePicker/FreeTimePickerCatalyst-Info.plist";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1778,7 +1881,7 @@
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				INFOPLIST_FILE = UI/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1808,7 +1911,7 @@
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				INFOPLIST_FILE = UI/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1836,7 +1939,7 @@
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				INFOPLIST_FILE = Core/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1864,7 +1967,7 @@
 				DYLIB_INSTALL_NAME_BASE = "@rpath";
 				INFOPLIST_FILE = Core/Info.plist;
 				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1887,7 +1990,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				INFOPLIST_FILE = CoreTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1908,7 +2011,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				INFOPLIST_FILE = CoreTests/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1930,7 +2033,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				INFOPLIST_FILE = Siri/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1954,7 +2057,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				INFOPLIST_FILE = Siri/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1977,7 +2080,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				INFOPLIST_FILE = Today/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -1999,7 +2102,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_TEAM = K84E4S7G4C;
 				INFOPLIST_FILE = Today/Info.plist;
-				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

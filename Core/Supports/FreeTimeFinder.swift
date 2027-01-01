@@ -10,7 +10,11 @@ import Foundation
 
 public final class FreeTimeFinder {
     public typealias Result = [(Date, Date)]
-    public static func find(with calculator: EventDateCalculator, in events: [EventEntity], from: Date, to: Date, startTime: Date, endTime: Date, freeTime: TimeInterval, transitTime: TimeInterval, ignoreAllDay: Bool, ignoreHolidays: Bool) -> Result {
+    /// - Parameters:
+    ///   - ignoreHolidays: Skips Saturdays and Sundays.
+    ///   - ignoreNationalHolidays: Skips the national holidays of Japan.
+    ///   - notBefore: Time before this date is not free. Pass the current time to leave out the past.
+    public static func find(with calculator: EventDateCalculator, in events: [EventEntity], from: Date, to: Date, startTime: Date, endTime: Date, freeTime: TimeInterval, transitTime: TimeInterval, ignoreAllDay: Bool, ignoreHolidays: Bool, ignoreNationalHolidays: Bool = false, notBefore: Date? = nil) -> Result {
         let dates = calculator.split(from: from, to: to, startTime: startTime, endTime: endTime)
         let minFreeTime = freeTime + transitTime * 2
 
@@ -19,19 +23,16 @@ public final class FreeTimeFinder {
             if ignoreHolidays, start.isHoliday() {
                 return
             }
-
-            let eventsOfTheDay = events.search(in: start, and: end)
-            // A day that has only all-day events is skipped when all-day events are ignored.
-            if ignoreAllDay, !eventsOfTheDay.isEmpty, eventsOfTheDay.allSatisfy({ $0.isAllDay }) {
+            if ignoreNationalHolidays, JapaneseHolidays.name(for: start) != nil {
                 return
             }
 
-            let busyEvents = eventsOfTheDay
+            let busyEvents = events.search(in: start, and: end)
                 .filter { !(ignoreAllDay && $0.isAllDay) }
                 .sorted { $0.startDate < $1.startDate }
 
             // The latest end date so far, because a longer event can outlast the events that start after it.
-            var freeFrom = start
+            var freeFrom = max(start, notBefore ?? start)
             for event in busyEvents {
                 appendFreeTime(from: freeFrom, to: event.startDate, minFreeTime: minFreeTime, in: &result)
                 freeFrom = max(freeFrom, event.endDate)

@@ -63,3 +63,89 @@
 "saturday" = "Sat.";
 
 "today" = "Today";
+
+"Free time in %@" = "Free time: %@";
+
+"Period" = "Period";
+
+"%@ or more" = "%@ or more";
+
+"%@ travel" = "%@ travel";
+
+"Change" = "Change";
+
+"Conditions too short" = "The hours are too short for the free time and travel. Change the conditions.";
+
+"No days in this period" = "No days to show in this period.";
+
+"Excluded for %@" = "Excluded: %@";
+
+"Fully booked" = "No free time";
+
+"Tap the times to send" = "Tap the times you want to send.";
+
+"No times selected" = "No times selected";
+
+"Text to send" = "Text to send";
+
+"Copy" = "Copy";
+
+"Copied" = "Copied";
+
+"Share" = "Share";
+
+"Conditions" = "Conditions";
+
+"Start" = "Start";
+
+"End" = "End";
+
+"Shortest free time" = "Shortest free time";
+
+"Travel before and after" = "Travel before and after";
+
+"None" = "None";
+
+"Exclude" = "Exclude";
+
+"Weekends" = "Weekends";
+
+"National holidays" = "National holidays";
+
+"All-day events" = "All-day events";
+
+"Conditions note" = "Changes apply to the list right away. When all-day events are excluded, those days still count as free.";
+
+"Onboarding title" = "Share your free time in seconds.";
+
+"Onboarding description" = "Pity finds free time from your calendar. Your events are used only for this and are never sent anywhere.";
+
+"Use calendar" = "Use calendar";
+
+"Permission hint" = "Choose “Allow Full Access” on the next screen.";
+
+"Select all" = "Select all";
+
+"Clear selection" = "Clear selection";
+
+"First day" = "First day";
+
+"Last day" = "Last day";
+
+"This month tab" = "This mo.";
+
+"Next month tab" = "Next mo.";
+
+"Calendars" = "Calendars";
+
+"All calendars" = "All";
+
+"%lld excluded" = "%lld excluded";
+
+"On this device" = "On this device";
+
+"Calendars note" = "Events in calendars that are turned off are ignored, and their times are shown as free.";
+
+"Subscribed calendars" = "Subscribed Calendars";
+
+"Other calendars" = "Other";

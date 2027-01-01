@@ -63,3 +63,89 @@
 "saturday" = "土";
 
 "today" = "今日";
+
+"Free time in %@" = "%@の空き";
+
+"Period" = "期間";
+
+"%@ or more" = "%@以上";
+
+"%@ travel" = "移動%@";
+
+"Change" = "変更";
+
+"Conditions too short" = "時間帯が短すぎるため、空きが見つかりません。条件を変更してください。";
+
+"No days in this period" = "この期間に表示する日はありません。";
+
+"Excluded for %@" = "%@のため除外";
+
+"Fully booked" = "空きなし";
+
+"Tap the times to send" = "送りたい空き時間をタップしてください";
+
+"No times selected" = "選択中の空きはありません";
+
+"Text to send" = "送る文面";
+
+"Copy" = "コピー";
+
+"Copied" = "コピーしました";
+
+"Share" = "共有";
+
+"Conditions" = "条件";
+
+"Start" = "開始";
+
+"End" = "終了";
+
+"Shortest free time" = "最短の空き";
+
+"Travel before and after" = "前後の移動";
+
+"None" = "なし";
+
+"Exclude" = "除くもの";
+
+"Weekends" = "土日";
+
+"National holidays" = "祝日";
+
+"All-day events" = "終日の予定";
+
+"Conditions note" = "変更は一覧にすぐ反映されます。終日の予定を除くと、その予定がある日も空きとして表示します。";
+
+"Onboarding title" = "予定のすき間を、\nすぐ伝えられる。";
+
+"Onboarding description" = "カレンダーの予定から空き時間を探します。予定は空きの計算だけに使い、外部には送りません。";
+
+"Use calendar" = "カレンダーを使う";
+
+"Permission hint" = "次の画面で「フルアクセスを許可」を選びます";
+
+"Select all" = "すべて選択";
+
+"Clear selection" = "選択を解除";
+
+"First day" = "開始日";
+
+"Last day" = "終了日";
+
+"This month tab" = "今月";
+
+"Next month tab" = "来月";
+
+"Calendars" = "カレンダー";
+
+"All calendars" = "すべて";
+
+"%lld excluded" = "%lld件を除外";
+
+"On this device" = "このデバイス内";
+
+"Calendars note" = "オフにしたカレンダーの予定は無視して、その時間も空きとして表示します。";
+
+"Subscribed calendars" = "照会カレンダー";
+
+"Other calendars" = "その他";

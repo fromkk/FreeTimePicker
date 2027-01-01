@@ -20,22 +20,18 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     func scene(_ scene: UIScene, willConnectTo _: UISceneSession, options: UIScene.ConnectionOptions) {
         // Use a UIHostingController as window root view controller.
         if let windowScene = scene as? UIWindowScene {
-            let bannerUnitID = Bundle.main.infoDictionary?["GADBannerUnitIdentifier"] as? String
-
             #if targetEnvironment(macCatalyst)
+                let bannerUnitID = Bundle.main.infoDictionary?["GADBannerUnitIdentifier"] as? String
                 let contentView = ContentView(
                     calendarPermissionViewModel: .init(repository: CalendarPermissionRepository()),
+                    searchDateTypeTouchBar: searchViewModelTouchBar,
                     bannerUnitID: bannerUnitID
                 )
-                .environmentObject(searchDateTypeHandler)
-                .environmentObject(searchViewModelTouchBar)
+                .environment(searchDateTypeHandler)
                 windowScene.touchBar = searchViewModelTouchBar.makeTouchBar()
             #else
-                let contentView = ContentView(
-                    calendarPermissionViewModel: .init(repository: CalendarPermissionRepository()),
-                    bannerUnitID: bannerUnitID
-                )
-                .environmentObject(searchDateTypeHandler)
+                let contentView = RootView(calendarPermissionViewModel: .init(repository: CalendarPermissionRepository()))
+                    .environment(searchDateTypeHandler)
             #endif
 
             let window = UIWindow(windowScene: windowScene)
@@ -89,7 +85,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         guard let urlType = URLHandler.handle(url) else { return }
         switch urlType {
         case let .searchDateType(searchDateType):
-            searchDateTypeHandler.searchDateType = searchDateType
+            searchDateTypeHandler.open(searchDateType)
         }
     }
 
@@ -99,7 +95,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
 
     private func handle(_ userActivity: NSUserActivity) {
         if let freeTimePickerIntent = userActivity.interaction?.intent as? FreeTimePickerIntent {
-            searchDateTypeHandler.searchDateType = freeTimePickerIntent.dateType.toSearchDateType()
+            searchDateTypeHandler.open(freeTimePickerIntent.dateType.toSearchDateType())
         }
     }
 }
