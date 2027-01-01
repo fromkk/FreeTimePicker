@@ -124,6 +124,24 @@ class TimePickerUITests: XCTestCase {
         assertLastRowTogglesAtTheBottom()
     }
 
+    func testBarCountsTheTimesThatDoNotFit() throws {
+        XCTAssertTrue(list.conditionsButton.waitForExistence(timeout: 10))
+        list.tapNextWeek()
+        XCTAssertTrue(list.freeTimeRows.firstMatch.waitForExistence(timeout: 5))
+        select(4)
+        XCTAssertFalse(list.moreMessage.exists)
+        let top = list.message.frame.minY
+        let isWide = list.message.frame.minX > list.freeTimeRows.firstMatch.frame.maxX
+
+        select(5)
+        takeScreenShot("five selected")
+        try XCTSkipIf(isWide, "The text beside the list shows every time")
+        XCTAssertTrue(list.moreMessage.label.contains("2"), list.moreMessage.label)
+        XCTAssertEqual(list.message.label.components(separatedBy: "\n").count, 3)
+        XCTAssertLessThan(list.moreMessage.frame.maxY, list.copyButton.frame.minY)
+        XCTAssertGreaterThanOrEqual(list.message.frame.minY, top - 1, "The bar is higher than with four times")
+    }
+
     private func assertLastRowTogglesAtTheBottom(file: StaticString = #file, line: UInt = #line) {
         for _ in 0 ..< 4 {
             list.scroll(down: true)
@@ -140,15 +158,18 @@ class TimePickerUITests: XCTestCase {
     }
 
     private func select(_ count: Int) {
-        var scrollsDown = false
-        for _ in 0 ..< 20 {
-            let selected = list.message.exists ? list.message.label.components(separatedBy: "\n").count : 0
+        // Goes through the whole list in each direction, because only a few rows fit above the bar with larger text.
+        var scrolls = 0
+        for _ in 0 ..< 60 {
+            let shown = list.message.exists ? list.message.label.components(separatedBy: "\n").count : 0
+            let more = list.moreMessage.exists ? Int(list.moreMessage.label.filter(\.isNumber)) ?? 0 : 0
+            let selected = shown + more
             guard selected < count else { return }
             if let row = list.freeTimeRows.allElementsBoundByIndex.first(where: { !$0.isSelected && $0.isHittable && !isCovered($0) }) {
                 row.tap()
             } else {
-                list.scroll(down: scrollsDown)
-                scrollsDown.toggle()
+                list.scroll(down: (scrolls / 8).isMultiple(of: 2) == false)
+                scrolls += 1
             }
         }
         XCTFail("Could not select \(count) times")

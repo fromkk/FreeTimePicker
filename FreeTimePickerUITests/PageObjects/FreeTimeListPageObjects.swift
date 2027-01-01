@@ -19,6 +19,8 @@ struct FreeTimeListPageObjects: PageObjectRepresentable {
     var freeTimeRows: XCUIElementQuery { application.buttons.matching(identifier: "freeTimeRow") }
     var dayTitles: XCUIElementQuery { application.staticTexts.matching(identifier: "dayTitle") }
     var message: XCUIElement { application.staticTexts["message"] }
+    /// The number of the selected times that do not fit in the bar. Wide screens show all of them.
+    var moreMessage: XCUIElement { application.staticTexts["moreMessage"] }
     var copyButton: XCUIElement { application.buttons["copyButton"] }
     var shareButton: XCUIElement { application.buttons["shareButton"] }
     var selectAllButton: XCUIElement { application.buttons["selectAllButton"] }

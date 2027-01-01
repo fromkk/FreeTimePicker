@@ -8,6 +8,15 @@
 
 import Foundation
 
+/// The beginning of the text to send, for places that are too small for all of it.
+public struct FreeTimeMessagePreview: Equatable {
+    public let text: String
+    /// How many free times are missing in the text.
+    public let moreCount: Int
+
+    public static let empty = FreeTimeMessagePreview(text: "", moreCount: 0)
+}
+
 /// Text for one free time, such as "12/28(月) 15:00〜20:00".
 public final class FreeTimeFormatter {
     private let dayFormatter = DateFormatter()
@@ -64,5 +73,12 @@ public final class FreeTimeFormatter {
             return FreeTimeConverter(dates: sorted.map { ($0.start, $0.end) }).toString()
         }
         return sorted.map { day($0.start) + " " + times(from: $0.start, to: $0.end) }.joined(separator: "\n")
+    }
+
+    /// Up to four free times, or the first three when there are more, so that the line with the number of the others takes the fourth line.
+    public func preview(for freeTimes: [DateInterval], usesCustomFormat: Bool = UserDefaults.standard.string(forKey: "date_format") != nil) -> FreeTimeMessagePreview {
+        let sorted = freeTimes.sorted()
+        let shown = sorted.count > 4 ? Array(sorted.prefix(3)) : sorted
+        return FreeTimeMessagePreview(text: message(for: shown, usesCustomFormat: usesCustomFormat), moreCount: sorted.count - shown.count)
     }
 }

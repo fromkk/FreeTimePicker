@@ -22,6 +22,8 @@ final class FreeTimeListModel {
     private(set) var selection: Set<DateInterval> = []
     /// The text to send for the selection. Empty when nothing is selected.
     private(set) var message = ""
+    /// The part of the message that fits in the bar.
+    private(set) var messagePreview = FreeTimeMessagePreview.empty
 
     /// The free times in the current period.
     private var freeTimes: Set<DateInterval> { Set((days ?? []).flatMap(\.freeTimes)) }
@@ -134,6 +136,9 @@ final class FreeTimeListModel {
     private func select(_ newSelection: Set<DateInterval>) {
         guard newSelection != selection else { return }
         selection = newSelection
-        message = newSelection.isEmpty ? "" : FreeTimeFormatter().message(for: Array(newSelection))
+        let formatter = FreeTimeFormatter()
+        let freeTimes = Array(newSelection)
+        message = freeTimes.isEmpty ? "" : formatter.message(for: freeTimes)
+        messagePreview = freeTimes.isEmpty ? .empty : formatter.preview(for: freeTimes)
     }
 }
