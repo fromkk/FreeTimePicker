@@ -163,3 +163,29 @@
 "Allow access in the app" = "アプリを開いて、カレンダーへのアクセスを許可してください";
 
 "No upcoming free time" = "2週間以内に空きはありません";
+
+"Find free time" = "空き時間を調べる";
+
+"Find free time description" = "アプリで設定した条件でカレンダーの空き時間を探し、送れる文章で返します。";
+
+"Find free time in ${dateType}" = "${dateType}の空き時間を調べる";
+
+"Free time in %@:\n%@" = "%@の空きは次のとおりです。\n%@";
+
+"No free time in %@" = "%@の空きはありません";
+
+"Find next free time" = "次の空きを調べる";
+
+"Find next free time description" = "2週間以内で次に空いている時間を探し、開始と終了の日時を返します。";
+
+"Your next free time is %@" = "次の空きは%@です";
+
+"Next free time" = "次の空き";
+
+"Open free time" = "空き時間を開く";
+
+"Open free time description" = "選んだ期間の空き時間をアプリで開きます。";
+
+"Open free time in ${period}" = "${period}の空き時間を開く";
+
+"More days %lld" = "ほか%lld日";

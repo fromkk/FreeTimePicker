@@ -163,3 +163,29 @@
 "Allow access in the app" = "Open the app and allow access to your calendar";
 
 "No upcoming free time" = "No free time in the next two weeks";
+
+"Find free time" = "Find Free Time";
+
+"Find free time description" = "Finds the free times in your calendar with the conditions set in the app, and returns them as text.";
+
+"Find free time in ${dateType}" = "Find free time: ${dateType}";
+
+"Free time in %@:\n%@" = "Free time, %@:\n%@";
+
+"No free time in %@" = "No free time: %@";
+
+"Find next free time" = "Find Next Free Time";
+
+"Find next free time description" = "Finds your next free time within two weeks, and returns its start and end.";
+
+"Your next free time is %@" = "Your next free time is %@";
+
+"Next free time" = "Next Free Time";
+
+"Open free time" = "Open Free Time";
+
+"Open free time description" = "Opens the app with the free times of a period.";
+
+"Open free time in ${period}" = "Open free time: ${period}";
+
+"More days %lld" = "^[%lld more day](inflect: true)";
