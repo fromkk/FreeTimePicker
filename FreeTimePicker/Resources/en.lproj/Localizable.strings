@@ -149,3 +149,15 @@
 "Subscribed calendars" = "Subscribed Calendars";
 
 "Other calendars" = "Other";
+
+"Upcoming free time" = "Upcoming free time";
+
+"Widget description" = "Shows your next free time and the days ahead.";
+
+"Next free time, %@" = "Next free, %@";
+
+"Free %@" = "Free %@";
+
+"Allow access in the app" = "Open the app and allow access to your calendar";
+
+"No upcoming free time" = "No free time in the next two weeks";

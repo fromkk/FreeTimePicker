@@ -149,3 +149,15 @@
 "Subscribed calendars" = "照会カレンダー";
 
 "Other calendars" = "その他";
+
+"Upcoming free time" = "これからの空き";
+
+"Widget description" = "次の空き時間と、これからの空きを表示します。";
+
+"Next free time, %@" = "次の空き、%@";
+
+"Free %@" = "空き %@";
+
+"Allow access in the app" = "アプリを開いて、カレンダーへのアクセスを許可してください";
+
+"No upcoming free time" = "2週間以内に空きはありません";

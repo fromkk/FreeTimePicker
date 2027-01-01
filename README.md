@@ -36,4 +36,4 @@ and replace `[YOUR_ADMOB_APP_ID]` to your AdMob App ID and replace `[YOUR_ADMOB_
 
 ## Using
 
-EventKit, SwiftUI, Combine, Intents Extension
+EventKit, SwiftUI, WidgetKit, Combine, Intents Extension
