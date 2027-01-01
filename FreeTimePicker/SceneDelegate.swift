@@ -13,6 +13,8 @@ import UIKit
 class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     var window: UIWindow?
     private let searchDateTypeHandler = SearchDateTypeHandler()
+    /// A period to open as soon as a scene becomes active.
+    private static var pendingSearchDateType: SearchDateType?
     #if targetEnvironment(macCatalyst)
         private let searchViewModelTouchBar = SearchDateTypeTouchBar()
     #endif
@@ -40,9 +42,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
             window.makeKeyAndVisible()
         }
 
-        if let userActivity = options.userActivities.first {
-            handle(userActivity)
-        } else if let urlContext = options.urlContexts.first {
+        if let urlContext = options.urlContexts.first {
             handle(urlContext.url)
         }
     }
@@ -55,8 +55,19 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
     }
 
     func sceneDidBecomeActive(_: UIScene) {
-        // Called when the scene has moved from an inactive state to an active state.
-        // Use this method to restart any tasks that were paused (or not yet started) when the scene was inactive.
+        guard let searchDateType = Self.pendingSearchDateType else { return }
+        Self.pendingSearchDateType = nil
+        searchDateTypeHandler.open(searchDateType)
+    }
+
+    /// Opens the period in the window that the user is looking at. While the app is launching there is none yet.
+    static func open(_ searchDateType: SearchDateType) {
+        let activeScene = UIApplication.shared.connectedScenes.first { $0.activationState == .foregroundActive }
+        if let sceneDelegate = activeScene?.delegate as? SceneDelegate {
+            sceneDelegate.searchDateTypeHandler.open(searchDateType)
+        } else {
+            pendingSearchDateType = searchDateType
+        }
     }
 
     func sceneWillResignActive(_: UIScene) {
@@ -86,16 +97,6 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         switch urlType {
         case let .searchDateType(searchDateType):
             searchDateTypeHandler.open(searchDateType)
-        }
-    }
-
-    func scene(_: UIScene, continue userActivity: NSUserActivity) {
-        handle(userActivity)
-    }
-
-    private func handle(_ userActivity: NSUserActivity) {
-        if let freeTimePickerIntent = userActivity.interaction?.intent as? FreeTimePickerIntent {
-            searchDateTypeHandler.open(freeTimePickerIntent.dateType.toSearchDateType())
         }
     }
 }

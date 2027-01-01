@@ -54,8 +54,7 @@ struct FreeTimeProvider: TimelineProvider {
         }
         let conditions = SearchConditionsStore().load()
         let (from, to) = UpcomingFreeTimes.dates(now: now)
-        let publisher = EventRepository().fetch(startDate: from, endDate: to, ignoreAllDay: conditions.ignoreAllDay, excludedCalendars: conditions.excludedCalendars)
-        let events = await publisher.values.first { _ in true } ?? []
+        let events = await EventRepository().events(from: from, to: to, conditions: conditions)
         return UpcomingFreeTimes.timeline(with: conditions, in: events, now: now).map(FreeTimeEntry.init)
     }
 }

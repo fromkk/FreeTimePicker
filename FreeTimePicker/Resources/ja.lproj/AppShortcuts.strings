@@ -1,0 +1,11 @@
+/* What to say to Siri. The keys are the phrases in FreeTimeShortcuts.swift. */
+
+"Find free time in ${applicationName}" = "${applicationName}で空き時間を調べて";
+
+"Find free time for ${dateType} in ${applicationName}" = "${applicationName}で${dateType}の空き時間を調べて";
+
+"Find my next free time in ${applicationName}" = "${applicationName}で次の空きを調べて";
+
+"Open free time in ${applicationName}" = "${applicationName}で空き時間を開いて";
+
+"Open free time for ${period} in ${applicationName}" = "${applicationName}で${period}の空き時間を開いて";

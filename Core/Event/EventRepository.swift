@@ -15,6 +15,14 @@ public protocol EventRepositoryProtocol {
     func fetch(startDate: Date, endDate: Date, ignoreAllDay: Bool, excludedCalendars: Set<String>) -> AnyPublisher<[EventEntity], Never>
 }
 
+public extension EventRepositoryProtocol {
+    /// The events that the conditions do not ignore.
+    func events(from startDate: Date, to endDate: Date, conditions: SearchConditions) async -> [EventEntity] {
+        let publisher = fetch(startDate: startDate, endDate: endDate, ignoreAllDay: conditions.ignoreAllDay, excludedCalendars: conditions.excludedCalendars)
+        return await publisher.values.first { _ in true } ?? []
+    }
+}
+
 public final class EventRepository: EventRepositoryProtocol {
     public init() {}
 

@@ -26,16 +26,11 @@ enum URLHandler {
 
         switch host {
         case "search_date_type":
-            let path = url.path
-            let indexString = path.replacingCharacters(in: path.startIndex ..< path.index(path.startIndex, offsetBy: 1), with: "")
-            guard let number = Int(indexString) else {
+            // The path is the number of the period, such as "/3".
+            guard let number = Int(url.path.dropFirst()), (1 ... SearchDateType.allCases.count).contains(number) else {
                 return nil
             }
-            let index = number - 1
-            guard SearchDateType.allCases.count > index else {
-                return nil
-            }
-            return .searchDateType(SearchDateType.allCases[index])
+            return .searchDateType(SearchDateType.allCases[number - 1])
         default:
             return nil
         }
