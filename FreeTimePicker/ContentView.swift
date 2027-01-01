@@ -19,18 +19,14 @@ struct ContentView: View {
 
     @State private var searchViewModel = SearchViewModel(eventRepository: EventRepository())
 
-    let bannerUnitID: String?
-
     #if targetEnvironment(macCatalyst)
-        init(calendarPermissionViewModel: CalendarPermissionViewModel, searchDateTypeTouchBar: SearchDateTypeTouchBar? = nil, bannerUnitID: String?) {
+        init(calendarPermissionViewModel: CalendarPermissionViewModel, searchDateTypeTouchBar: SearchDateTypeTouchBar? = nil) {
             self.calendarPermissionViewModel = calendarPermissionViewModel
             self.searchDateTypeTouchBar = searchDateTypeTouchBar
-            self.bannerUnitID = bannerUnitID
         }
     #else
-        init(calendarPermissionViewModel: CalendarPermissionViewModel, bannerUnitID: String?) {
+        init(calendarPermissionViewModel: CalendarPermissionViewModel) {
             self.calendarPermissionViewModel = calendarPermissionViewModel
-            self.bannerUnitID = bannerUnitID
         }
     #endif
 
@@ -43,8 +39,6 @@ struct ContentView: View {
                 } else {
                     NoPermissionView()
                 }
-                AdBannerView(adUnitID: bannerUnitID)
-                    .frame(height: 50, alignment: .center)
             }
         }
         .navigationViewStyle(StackNavigationViewStyle())
@@ -63,12 +57,10 @@ struct ContentView: View {
         static var previews: some View {
             Group {
                 ContentView(
-                    calendarPermissionViewModel: .init(repository: CalendarPermissionRepositoryStub(stubbedIsGranted: false)),
-                    bannerUnitID: "ca-app-pub-3940256099942544/2934735716"
+                    calendarPermissionViewModel: .init(repository: CalendarPermissionRepositoryStub(stubbedIsGranted: false))
                 )
                 ContentView(
-                    calendarPermissionViewModel: .init(repository: CalendarPermissionRepositoryStub(stubbedIsGranted: true)),
-                    bannerUnitID: "ca-app-pub-3940256099942544/2934735716"
+                    calendarPermissionViewModel: .init(repository: CalendarPermissionRepositoryStub(stubbedIsGranted: true))
                 )
             }
             .environment(SearchDateTypeHandler())

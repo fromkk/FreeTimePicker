@@ -8,65 +8,70 @@
 
 #if !targetEnvironment(macCatalyst)
     import GoogleMobileAds
-#endif
-import SwiftUI
-import UIKit
+    import Observation
+    import OSLog
+    import SwiftUI
+    import UIKit
 
-#if !targetEnvironment(macCatalyst)
-    final class AdBannerViewController: UIViewController {
-        private lazy var request = Request()
-        private var isUITest: Bool {
-            ProcessInfo.processInfo.environment["UITest"] == "1"
-        }
+    /// Keeps one banner while the rows of a list come and go, so that scrolling does not request more ads.
+    @MainActor
+    @Observable
+    final class AdBanner: NSObject {
+        static let size = AdSizeBanner.size
+        private(set) var isLoaded = false
+        @ObservationIgnored fileprivate private(set) lazy var bannerView = BannerView(adSize: AdSizeBanner)
+        @ObservationIgnored private var hasRequested = false
+        @ObservationIgnored private let logger = Logger(subsystem: Bundle.main.bundleIdentifier ?? "", category: "AdBanner")
 
-        var adUnitID: String? {
-            didSet {
-                guard !isUITest else { return }
-                bannerView.adUnitID = adUnitID
-                bannerView.load(request)
-            }
-        }
-
-        override func viewDidLoad() {
-            super.viewDidLoad()
-
-            guard !isUITest else { return }
-
-            bannerView.translatesAutoresizingMaskIntoConstraints = false
-            view.addSubview(bannerView)
-            NSLayoutConstraint.activate([
-                bannerView.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-                bannerView.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor)
-            ])
-            if adUnitID != nil {
-                bannerView.load(request)
-            }
-        }
-
-        lazy var bannerView: BannerView = {
-            let bannerView = BannerView(adSize: AdSizeBanner)
+        /// Does nothing when the app is built without an ad unit, or for UI tests.
+        func loadIfNeeded() {
+            guard !hasRequested, ProcessInfo.processInfo.environment["UITest"] != "1",
+                  let adUnitID = Bundle.main.object(forInfoDictionaryKey: "GADBannerUnitIdentifier") as? String, !adUnitID.isEmpty else { return }
+            hasRequested = true
             bannerView.adUnitID = adUnitID
-            bannerView.rootViewController = self
-            return bannerView
-        }()
+            bannerView.delegate = self
+            bannerView.load(Request())
+        }
     }
 
-#else
-    final class AdBannerViewController: UIViewController {
-        var adUnitID: String?
+    extension AdBanner: BannerViewDelegate {
+        func bannerViewDidReceiveAd(_: BannerView) {
+            isLoaded = true
+        }
+
+        func bannerView(_: BannerView, didFailToReceiveAdWithError error: any Error) {
+            logger.error("Failed to receive an ad: \(error.localizedDescription, privacy: .public)")
+        }
+    }
+
+    /// A section of its own at the end of a list. The ad policies do not allow ads over the content, or next to buttons such as Copy and Share.
+    struct AdSection: View {
+        let banner: AdBanner
+
+        var body: some View {
+            if banner.isLoaded {
+                Section("Advertisement") {
+                    AdBannerView(bannerView: banner.bannerView)
+                        .frame(width: AdBanner.size.width, height: AdBanner.size.height)
+                        .frame(maxWidth: .infinity)
+                        .listRowInsets(EdgeInsets())
+                        .listRowBackground(Color.clear)
+                }
+            }
+        }
+    }
+
+    private struct AdBannerView: UIViewRepresentable {
+        let bannerView: BannerView
+
+        func makeUIView(context _: Context) -> UIView {
+            UIView()
+        }
+
+        func updateUIView(_ view: UIView, context _: Context) {
+            guard bannerView.superview !== view else { return }
+            bannerView.frame.origin = .zero
+            view.addSubview(bannerView)
+        }
     }
 #endif
-
-struct AdBannerView: UIViewControllerRepresentable {
-    let adUnitID: String?
-    func makeUIViewController(context _: UIViewControllerRepresentableContext<AdBannerView>) -> AdBannerViewController {
-        let vc = AdBannerViewController()
-        vc.view.backgroundColor = .clear
-        vc.adUnitID = adUnitID
-        return vc
-    }
-
-    func updateUIViewController(_: AdBannerViewController, context _: UIViewControllerRepresentableContext<AdBannerView>) {
-        // nothing todo
-    }
-}

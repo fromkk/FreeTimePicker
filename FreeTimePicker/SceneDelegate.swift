@@ -23,11 +23,9 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         // Use a UIHostingController as window root view controller.
         if let windowScene = scene as? UIWindowScene {
             #if targetEnvironment(macCatalyst)
-                let bannerUnitID = Bundle.main.infoDictionary?["GADBannerUnitIdentifier"] as? String
                 let contentView = ContentView(
                     calendarPermissionViewModel: .init(repository: CalendarPermissionRepository()),
-                    searchDateTypeTouchBar: searchViewModelTouchBar,
-                    bannerUnitID: bannerUnitID
+                    searchDateTypeTouchBar: searchViewModelTouchBar
                 )
                 .environment(searchDateTypeHandler)
                 windowScene.touchBar = searchViewModelTouchBar.makeTouchBar()
