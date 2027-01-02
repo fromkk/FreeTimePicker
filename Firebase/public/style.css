@@ -119,6 +119,15 @@ p {
     padding-right: 20px;
 }
 
+ol, ul {
+    padding-left: 44px;
+    padding-right: 20px;
+}
+
+li {
+    margin-bottom: 8px;
+}
+
 .footer_links {
     text-align: center;
 }
@@ -141,6 +150,20 @@ p {
     text-align: center;
 }
 
+.images3 .image img {
+    box-sizing: border-box;
+    padding: 0 6px;
+}
+
+.image_wide {
+    padding: 0 20px;
+    text-align: center;
+}
+
+.image_wide img {
+    max-width: min(100%, 480px);
+}
+
 .images2 {
     display: flex;
     justify-content: center;
@@ -151,12 +174,6 @@ p {
     width: 50%;
     height: auto;
     text-align: center;
-}
-
-.youtube {
-    max-width: 100%;
-    display:block;
-    margin: 32pt auto;
 }
 
 @media screen and (max-width:768px) {
