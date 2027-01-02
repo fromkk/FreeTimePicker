@@ -50,10 +50,12 @@
 
         var body: some View {
             if banner.isLoaded {
-                Section("Advertisement") {
+                Section {
                     AdBannerView(bannerView: banner.bannerView)
                         .frame(width: AdBanner.size.width, height: AdBanner.size.height)
                         .frame(maxWidth: .infinity)
+                        // Keeps the ad away from the last free time, which can be tapped.
+                        .padding(.top, 16)
                         .listRowInsets(EdgeInsets())
                         .listRowBackground(Color.clear)
                 }
