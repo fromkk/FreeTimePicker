@@ -15,6 +15,8 @@ class TimePickerUITests: XCTestCase {
     override func setUp() {
         continueAfterFailure = false
         application = XCUIApplication()
+        // Ads come and go, and need a network.
+        application.launchEnvironment["UITest"] = "1"
         application.launch()
         list = FreeTimeListPageObjects(application: application)
         allowCalendarAccess()

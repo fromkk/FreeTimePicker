@@ -14,6 +14,7 @@ struct FreeTimeListView: View {
     @Bindable var model: FreeTimeListModel
     var showsMessageBar = false
     @State private var isEditingConditions = false
+    @State private var adBanner = AdBanner()
 
     private var title: LocalizedStringKey {
         model.period == .custom ? "Free time" : "Free time in \(model.period.title)"
@@ -50,6 +51,10 @@ struct FreeTimeListView: View {
                     ForEach(days) { day in
                         DaySection(day: day, selection: model.selection.intersection(day.freeTimes), toggle: model.toggle)
                     }
+                    // No ads without content.
+                    if model.hasFreeTimes {
+                        AdSection(banner: adBanner)
+                    }
                 }
             }
             .listSectionSpacing(.compact)
@@ -63,6 +68,7 @@ struct FreeTimeListView: View {
                     MessageBar(message: model.message, preview: model.messagePreview)
                 }
             }
+            .task { adBanner.loadIfNeeded() }
             .navigationTitle(Text(title))
             .toolbar {
                 ToolbarItemGroup(placement: .topBarTrailing) {
